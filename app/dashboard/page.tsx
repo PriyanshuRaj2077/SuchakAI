@@ -10,6 +10,7 @@ import { rankSchemesForProfile } from '@/lib/matching';
 import { createClient } from '@/lib/supabase/client';
 import {
   Sparkles,
+  Search,
   ArrowUpRight,
   SlidersHorizontal,
   TrendingUp,
@@ -34,8 +35,7 @@ const DEFAULT_CITIZEN_PROFILE: UserProfile = {
 
 export default function DashboardPage() {
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_CITIZEN_PROFILE);
-  const [searchQuery] = useState('');
-  const [selectedCategory] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<'all' | 'central' | 'state'>('all');
   const [savedSchemeIds, setSavedSchemeIds] = useState<string[]>([]);
   const [showAll, setShowAll] = useState(false);
@@ -116,10 +116,9 @@ export default function DashboardPage() {
       }
       if (activeTab === 'central' && s.level !== 'central') return false;
       if (activeTab === 'state' && s.level !== 'state') return false;
-      if (selectedCategory !== 'all' && s.categoryTag !== selectedCategory) return false;
       return true;
     });
-  }, [rankedResults, searchQuery, activeTab, selectedCategory]);
+  }, [rankedResults, searchQuery, activeTab]);
 
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)] flex flex-col transition-colors duration-200">
@@ -127,15 +126,15 @@ export default function DashboardPage() {
 
       <main className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 py-8 sm:py-12 flex-1 space-y-8">
 
-        {/* HERO BAND: Sage Canvas + Weight-900 Display Headline + White Stats & Dark Feature Card */}
+        {/* HERO SECTION */}
         <section className="space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <div className="wise-badge-positive inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold mb-4">
-                <span className="w-2 h-2 rounded-full bg-[#2ead4b]" />
+              <div className="burple-badge inline-flex items-center gap-2 px-3.5 py-1 text-xs font-semibold mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#5865f2]" />
                 <span>Match Index {topScheme?.matchScore || 92}% · Live Deterministic Radar</span>
               </div>
-              <h1 className="wise-display text-4xl sm:text-5xl lg:text-[64px] text-[var(--text-primary)] uppercase">
+              <h1 className="wise-display text-4xl sm:text-5xl lg:text-[60px] text-[var(--text-primary)] uppercase">
                 EVERY SCHEME YOU QUALIFY FOR.
               </h1>
               <p className="text-base sm:text-lg text-[var(--text-secondary)] mt-4 leading-relaxed">
@@ -149,7 +148,7 @@ export default function DashboardPage() {
                 href="/onboarding"
                 className="wise-btn-tertiary px-5 py-3 text-sm inline-flex items-center gap-2"
               >
-                <SlidersHorizontal className="h-4 w-4" />
+                <SlidersHorizontal className="h-4 w-4 text-[var(--accent-burple)]" />
                 <span>Edit Profile</span>
               </Link>
               <Link
@@ -162,10 +161,10 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Bento Split: Left White Cards + Right Polarity-Flipped Dark Feature Card */}
+          {/* Bento Split */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-            {/* Left 5 Cols: White Cards on Sage Canvas */}
+            {/* Left 5 Cols */}
             <div className="lg:col-span-5 flex flex-col justify-between gap-4">
               <div className="wise-card p-6">
                 <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">
@@ -185,11 +184,10 @@ export default function DashboardPage() {
                 </p>
               </div>
 
-              {/* 4 Mini White Cards */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="wise-card p-5">
                   <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)] font-semibold mb-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#9fe870]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#5865f2]" />
                     <span>Education</span>
                   </div>
                   <div className="text-xl font-semibold text-[var(--text-primary)]">
@@ -199,7 +197,7 @@ export default function DashboardPage() {
 
                 <div className="wise-card p-5">
                   <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)] font-semibold mb-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#ffc091]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#8b5cf6]" />
                     <span>Business / Loans</span>
                   </div>
                   <div className="text-xl font-semibold text-[var(--text-primary)]">
@@ -209,7 +207,7 @@ export default function DashboardPage() {
 
                 <div className="wise-card p-5">
                   <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)] font-semibold mb-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#38c8ff]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#16a34a]" />
                     <span>Agriculture</span>
                   </div>
                   <div className="text-xl font-semibold text-[var(--text-primary)]">
@@ -219,7 +217,7 @@ export default function DashboardPage() {
 
                 <div className="wise-card p-5">
                   <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)] font-semibold mb-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#2ead4b]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#06b6d4]" />
                     <span>Social Welfare</span>
                   </div>
                   <div className="text-xl font-semibold text-[var(--text-primary)]">
@@ -229,51 +227,51 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* Right 7 Cols: Polarity-Flipped Dark Feature Card (#0e0f0c bg, #9fe870 accent) */}
+            {/* Right 7 Cols: Midnight Burple Feature Card */}
             {topScheme && (
               <div className="lg:col-span-7 wise-card-dark p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-4">
-                    <span className="font-semibold uppercase tracking-wider text-[#e8ebe6]/75">
+                    <span className="font-semibold uppercase tracking-wider text-[#e8eaf6]/75">
                       Top Ranked Opportunity · Priority #1
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9fe870]/15 border border-[#9fe870]/40 px-3 py-1 font-semibold text-[#9fe870]">
-                      <Sparkles className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5865f2]/25 border border-[#8b95ff]/45 px-3 py-1 font-semibold text-[#c7d2fe]">
+                      <Sparkles className="h-3.5 w-3.5 text-[#8b95ff]" />
                       <span>{topScheme.matchScore}% Match Score</span>
                     </span>
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#9fe870] mb-2 leading-tight">
+                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2 leading-tight">
                     {topScheme.scheme.name}
                   </h2>
-                  <p className="text-sm text-[#e8ebe6]/85 line-clamp-2 leading-relaxed">
+                  <p className="text-sm text-[#c7cbe8] line-clamp-2 leading-relaxed">
                     {topScheme.scheme.description}
                   </p>
                 </div>
 
-                <div className="my-6 rounded-2xl bg-white/10 border border-white/15 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="my-6 rounded-2xl bg-white/[0.07] border border-white/15 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs text-[#e8ebe6]/70 block font-semibold">Why It Matched You</span>
+                    <span className="text-xs text-[#a5b4fc] block font-semibold">Why It Matched You</span>
                     <p className="text-sm font-normal text-white mt-1">{topScheme.whyItMatches}</p>
                   </div>
                   <div className="shrink-0 sm:text-right">
-                    <span className="text-xs text-[#e8ebe6]/70 block">Benefit Value</span>
-                    <span className="text-sm font-semibold text-[#9fe870]">
+                    <span className="text-xs text-[#a5b4fc] block font-semibold">Benefit Value</span>
+                    <span className="text-sm font-bold text-[#8b95ff]">
                       {topScheme.scheme.benefitAmount || topScheme.scheme.benefits[0]}
                     </span>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                  <div className="flex items-center gap-2 text-xs text-[#e8ebe6]/80">
-                    <ShieldCheck className="h-4 w-4 text-[#9fe870]" />
+                  <div className="flex items-center gap-2 text-xs text-[#c7cbe8]">
+                    <ShieldCheck className="h-4 w-4 text-[#4ade80]" />
                     <span>Verified {topScheme.scheme.lastVerifiedDate}</span>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <Link
                       href={`/scheme/${topScheme.scheme.id}`}
-                      className="px-5 py-2.5 rounded-[24px] border border-white/30 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+                      className="px-5 py-2.5 rounded-[24px] border border-white/25 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
                     >
                       Full Details
                     </Link>
@@ -293,7 +291,7 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {/* FAST EXPLORE WATCHLIST STRIP */}
+        {/* FAST EXPLORE WATCHLIST */}
         <section className="wise-card p-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
           <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">
             Fast Explore
@@ -301,16 +299,16 @@ export default function DashboardPage() {
 
           <div className="flex-1 flex items-center gap-2.5 overflow-x-auto py-1">
             {[
-              { label: 'Post-Matric SC', tag: '100% Tuition', color: '#2ead4b', id: 'post-matric-sc-02' },
-              { label: 'PM-KISAN', tag: '₹6,000/yr', color: '#9fe870', id: 'pm-kisan-01' },
-              { label: 'PMMY Mudra', tag: '₹20L Loan', color: '#ffc091', id: 'pm-mudra-yojana-03' },
-              { label: 'Ayushman Bharat', tag: '₹5L Health', color: '#38c8ff', id: 'ayushman-bharat-pmjay-05' },
-              { label: 'Atal Pension', tag: '₹5,000/mo', color: '#163300', id: 'atal-pension-yojana-13' }
+              { label: 'Post-Matric SC', tag: '100% Tuition', color: '#5865f2', id: 'post-matric-sc-02' },
+              { label: 'PM-KISAN', tag: '₹6,000/yr', color: '#16a34a', id: 'pm-kisan-01' },
+              { label: 'PMMY Mudra', tag: '₹20L Loan', color: '#8b5cf6', id: 'pm-mudra-yojana-03' },
+              { label: 'Ayushman Bharat', tag: '₹5L Health', color: '#06b6d4', id: 'ayushman-bharat-pmjay-05' },
+              { label: 'Atal Pension', tag: '₹5,000/mo', color: '#3b44b0', id: 'atal-pension-yojana-13' }
             ].map(item => (
               <Link
                 key={item.id}
                 href={`/scheme/${item.id}`}
-                className="flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card-subtle)] hover:bg-[var(--border-subtle)] transition-colors shrink-0 text-xs"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card-subtle)] hover:bg-[var(--accent-burple-badge-bg)] transition-colors shrink-0 text-xs"
               >
                 <span className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }} />
                 <span className="font-semibold text-[var(--text-primary)]">{item.label}</span>
@@ -340,22 +338,22 @@ export default function DashboardPage() {
               <div className="grid grid-cols-4 gap-3 items-end h-36 pt-4 pb-2 border-b border-[var(--border-subtle)]">
                 <div className="flex flex-col items-center gap-1.5 h-full justify-end">
                   <span className="text-[11px] font-semibold text-[var(--text-primary)]">{Math.round((eduCount / (eligibleSchemes.length || 1)) * 100)}%</span>
-                  <div className="w-full bg-[#9fe870] rounded-xl" style={{ height: `${Math.max(15, Math.min(100, (eduCount / (eligibleSchemes.length || 1)) * 100))}%` }} />
+                  <div className="w-full bg-[#5865f2] rounded-xl" style={{ height: `${Math.max(15, Math.min(100, (eduCount / (eligibleSchemes.length || 1)) * 100))}%` }} />
                   <span className="text-xs text-[var(--text-secondary)]">Edu</span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 h-full justify-end">
                   <span className="text-[11px] font-semibold text-[var(--text-primary)]">{Math.round((agriCount / (eligibleSchemes.length || 1)) * 100)}%</span>
-                  <div className="w-full bg-[#2ead4b] rounded-xl" style={{ height: `${Math.max(15, Math.min(100, (agriCount / (eligibleSchemes.length || 1)) * 100))}%` }} />
+                  <div className="w-full bg-[#16a34a] rounded-xl" style={{ height: `${Math.max(15, Math.min(100, (agriCount / (eligibleSchemes.length || 1)) * 100))}%` }} />
                   <span className="text-xs text-[var(--text-secondary)]">Agri</span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 h-full justify-end">
                   <span className="text-[11px] font-semibold text-[var(--text-primary)]">{Math.round((msmeCount / (eligibleSchemes.length || 1)) * 100)}%</span>
-                  <div className="w-full bg-[#ffc091] rounded-xl" style={{ height: `${Math.max(15, Math.min(100, (msmeCount / (eligibleSchemes.length || 1)) * 100))}%` }} />
+                  <div className="w-full bg-[#8b5cf6] rounded-xl" style={{ height: `${Math.max(15, Math.min(100, (msmeCount / (eligibleSchemes.length || 1)) * 100))}%` }} />
                   <span className="text-xs text-[var(--text-secondary)]">MSME</span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 h-full justify-end">
                   <span className="text-[11px] font-semibold text-[var(--text-primary)]">{Math.round((socialCount / (eligibleSchemes.length || 1)) * 100)}%</span>
-                  <div className="w-full bg-[#38c8ff] rounded-xl" style={{ height: `${Math.max(15, Math.min(100, (socialCount / (eligibleSchemes.length || 1)) * 100))}%` }} />
+                  <div className="w-full bg-[#06b6d4] rounded-xl" style={{ height: `${Math.max(15, Math.min(100, (socialCount / (eligibleSchemes.length || 1)) * 100))}%` }} />
                   <span className="text-xs text-[var(--text-secondary)]">Social</span>
                 </div>
               </div>
@@ -363,14 +361,14 @@ export default function DashboardPage() {
 
             <div className="pt-3 text-xs text-[var(--text-secondary)] flex items-center justify-between">
               <span>Dynamic eligibility weighting</span>
-              <span className="font-semibold text-[var(--accent-parrot-text)]">Active</span>
+              <span className="font-semibold text-[var(--accent-burple-text)]">Active</span>
             </div>
           </div>
 
-          <div className="lg:col-span-3 wise-card-green p-6 flex flex-col justify-between">
+          <div className="lg:col-span-3 wise-card-burple p-6 flex flex-col justify-between">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-[var(--accent-parrot-text)]">Citizen Eligibility</span>
-              <Link href="/onboarding" className="text-[var(--text-primary)] hover:opacity-75">
+              <span className="text-xs font-semibold text-[var(--accent-burple-text)]">Citizen Eligibility</span>
+              <Link href="/onboarding" className="text-[var(--accent-burple-text)] hover:opacity-75">
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
@@ -379,10 +377,16 @@ export default function DashboardPage() {
               <div className="text-4xl font-black text-[var(--text-primary)] tracking-tight">
                 {eligibleSchemes.length} <span className="text-[var(--text-secondary)] text-xl font-semibold">/ {SEED_SCHEMES.length}</span>
               </div>
-              <p className="text-xs text-[var(--text-secondary)] mt-2">Verified directly from gazette notices</p>
+              <div className="w-full h-2 rounded-full bg-white/70 dark:bg-black/30 mt-3 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-[#5865f2]"
+                  style={{ width: `${Math.min(100, Math.round((eligibleSchemes.length / (SEED_SCHEMES.length || 1)) * 100))}%` }}
+                />
+              </div>
+              <p className="text-xs text-[var(--text-secondary)] mt-2.5">Verified directly from gazette notices</p>
             </div>
 
-            <div className="pt-3 border-t border-[var(--accent-parrot-badge-border)] text-xs text-[var(--text-secondary)] text-center">
+            <div className="pt-3 border-t border-[var(--accent-burple-badge-border)] text-xs text-[var(--text-secondary)] text-center">
               Profile: <strong className="text-[var(--text-primary)]">{profile.name}</strong>
             </div>
           </div>
@@ -391,7 +395,7 @@ export default function DashboardPage() {
             <div>
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider">
-                  <Sparkles className="h-3.5 w-3.5 text-[var(--accent-parrot)]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[var(--accent-burple)]" />
                   <span>Public Policy Digest</span>
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)]" />
@@ -415,7 +419,7 @@ export default function DashboardPage() {
 
         {/* PRIORITIZED MATCHING SCHEMES */}
         <section className="space-y-6 pt-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
                 Prioritized Matching Schemes
@@ -425,24 +429,37 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-2 self-start">
-              {[
-                { id: 'all', label: 'All Levels' },
-                { id: 'central', label: 'Central Sector' },
-                { id: 'state', label: `${profile.state} State` },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id as 'all' | 'central' | 'state')}
-                  className={`px-4 py-2 rounded-[24px] text-xs font-semibold transition-colors ${
-                    activeTab === tab.id
-                      ? 'bg-[#0e0f0c] text-white dark:bg-[#9fe870] dark:text-[#0e0f0c]'
-                      : 'bg-[var(--card-bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="relative">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-muted)]" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Quick filter schemes..."
+                  className="wise-input pl-10 pr-4 py-2 text-xs w-56"
+                />
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                {[
+                  { id: 'all', label: 'All Levels' },
+                  { id: 'central', label: 'Central Sector' },
+                  { id: 'state', label: `${profile.state} State` },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id as 'all' | 'central' | 'state')}
+                    className={`px-4 py-2 rounded-[24px] text-xs font-semibold transition-colors ${
+                      activeTab === tab.id
+                        ? 'bg-[#5865f2] text-white'
+                        : 'bg-[var(--card-bg)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 

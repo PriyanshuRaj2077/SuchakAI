@@ -49,34 +49,33 @@ export function LayoutClient({ children }: { children: ReactNode }) {
     <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--text-primary)]">
       <div className="flex-1 flex flex-col">{children}</div>
 
-      {/* Dark Footer Band per DESIGN.md */}
-      <footer className="mt-16 bg-[#0e0f0c] text-[#e8ebe6] py-12 px-4 sm:px-6 lg:px-8 border-t border-[#262920]">
+      <footer className="mt-16 bg-[#161830] text-[#e8eaf6] py-12 px-4 sm:px-6 lg:px-8 border-t border-[#2d3263]">
         <div className="mx-auto max-w-[1200px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <div className="flex items-center gap-2.5 mb-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#9fe870] text-[#0e0f0c] font-black text-xs">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#5865f2] text-white font-black text-xs">
                 S
               </span>
               <span className="text-lg font-black tracking-tight text-white">
                 SuchakAI
               </span>
             </div>
-            <p className="text-sm text-[#a6aba2] max-w-md">
+            <p className="text-sm text-[#a6abc9] max-w-md">
               Personalized Indian government scheme discovery powered by deterministic eligibility matching and Gemini AI reasoning.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-sm font-semibold">
-            <Link href="/dashboard" className="text-[#e8ebe6] hover:text-[#9fe870] transition-colors">
+            <Link href="/dashboard" className="text-[#e8eaf6] hover:text-[#8b95ff] transition-colors">
               Dashboard
             </Link>
-            <Link href="/search" className="text-[#e8ebe6] hover:text-[#9fe870] transition-colors">
+            <Link href="/search" className="text-[#e8eaf6] hover:text-[#8b95ff] transition-colors">
               Opportunities
             </Link>
-            <Link href="/onboarding" className="text-[#e8ebe6] hover:text-[#9fe870] transition-colors">
+            <Link href="/onboarding" className="text-[#e8eaf6] hover:text-[#8b95ff] transition-colors">
               Citizen Profile
             </Link>
-            <Link href="/auth" className="text-[#9fe870] hover:text-[#cdffad] transition-colors">
+            <Link href="/auth" className="text-[#8b95ff] hover:text-white transition-colors">
               Sign In
             </Link>
           </div>

@@ -144,7 +144,7 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
     <>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full shadow-lg bg-[#9fe870] hover:bg-[#cdffad] text-[#0e0f0c] transition-all duration-200"
+        className="fixed bottom-6 right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full shadow-lg shadow-[#5865f2]/35 bg-[#5865f2] hover:bg-[#4752c4] text-white transition-all duration-200"
         title={isOpen ? 'Close Chat' : 'Open Chat'}
         aria-label={isOpen ? 'Close chatbot' : 'Open chatbot'}
       >
@@ -156,17 +156,17 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
       </button>
 
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-40 w-96 max-w-[calc(100vw-48px)] h-[580px] rounded-[24px] border border-[#0e0f0c]/20 dark:border-[#2f3329] bg-[var(--card-bg)] shadow-2xl flex flex-col overflow-hidden">
+        <div className="fixed bottom-24 right-6 z-40 w-96 max-w-[calc(100vw-48px)] h-[580px] rounded-[24px] border border-[var(--border-subtle)] bg-[var(--card-bg)] shadow-2xl flex flex-col overflow-hidden">
 
-          {/* Dark Editorial Header */}
-          <div className="flex-shrink-0 bg-[#0e0f0c] text-white px-6 py-4 flex items-center justify-between">
+          {/* Midnight Burple Header */}
+          <div className="flex-shrink-0 bg-[#161830] text-white px-6 py-4 flex items-center justify-between border-b border-[#2d3263]">
             <div>
-              <h3 className="text-sm font-semibold tracking-tight text-[#9fe870]">SuchakAI Assistant</h3>
-              <p className="text-xs text-[#e8ebe6]/80">Ask about schemes for {currentProfile?.name || 'you'}</p>
+              <h3 className="text-sm font-semibold tracking-tight text-[#8b95ff]">SuchakAI Assistant</h3>
+              <p className="text-xs text-[#e8eaf6]/75">Ask about schemes for {currentProfile?.name || 'you'}</p>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="rounded-full p-1.5 text-[#e8ebe6]/70 hover:text-white transition-colors"
+              className="rounded-full p-1.5 text-[#e8eaf6]/70 hover:text-white transition-colors"
               aria-label="Close chat panel"
             >
               <X className="w-4 h-4" />
@@ -176,7 +176,7 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
           <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4 bg-[var(--card-subtle)]">
             {messages.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center gap-4 px-2">
-                <div className="w-12 h-12 rounded-full bg-[#e2f6d5] text-[#054d28] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-[var(--accent-burple-badge-bg)] text-[var(--accent-burple)] flex items-center justify-center">
                   <MessageCircle className="w-6 h-6" />
                 </div>
                 <div>
@@ -208,7 +208,7 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
                     <div
                       className={`max-w-[85%] px-4 py-3 rounded-2xl text-sm group ${
                         msg.role === 'user'
-                          ? 'bg-[#9fe870] text-[#0e0f0c] font-semibold'
+                          ? 'bg-[#5865f2] text-white font-medium'
                           : 'bg-[var(--card-bg)] text-[var(--text-primary)] border border-[var(--border-subtle)]'
                       }`}
                     >
@@ -219,7 +219,7 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
                           {msg.schemes.slice(0, 3).map((scheme, idx) => (
                             <span
                               key={idx}
-                              className="wise-badge-positive inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-semibold"
+                              className="burple-badge inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-semibold"
                             >
                               {scheme.matchScore}%
                             </span>
@@ -229,15 +229,15 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
 
                       <div className="flex items-center justify-between gap-2 mt-2">
                         {msg.source === 'rule_fallback' ? (
-                          <span className="text-[11px] text-[var(--text-muted)]">Rules Engine</span>
+                          <span className="text-[11px] opacity-75">Rules Engine</span>
                         ) : <span />}
                         <button
                           onClick={() => handleCopyMessage(msg.id, msg.content)}
-                          className="p-1 opacity-0 group-hover:opacity-100 hover:bg-[var(--card-subtle)] rounded text-xs transition-opacity"
+                          className="p-1 opacity-0 group-hover:opacity-100 hover:bg-black/10 rounded text-xs transition-opacity"
                           title="Copy message"
                         >
                           {copiedId === msg.id ? (
-                            <Check className="w-3.5 h-3.5 text-[#2ead4b]" />
+                            <Check className="w-3.5 h-3.5 text-[#16a34a]" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}
@@ -249,7 +249,7 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
                 {loading && (
                   <div className="flex justify-start">
                     <div className="bg-[var(--card-bg)] border border-[var(--border-subtle)] px-4 py-3 rounded-2xl flex items-center gap-2">
-                      <Loader2 className="w-4 h-4 text-[#2ead4b] animate-spin" />
+                      <Loader2 className="w-4 h-4 text-[var(--accent-burple)] animate-spin" />
                       <p className="text-sm text-[var(--text-secondary)]">Thinking...</p>
                     </div>
                   </div>
@@ -294,7 +294,7 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
             {!currentProfile && (
               <p className="text-xs text-[var(--text-secondary)] mt-2 text-center">
                 Please{' '}
-                <a href="/onboarding" className="font-semibold underline inline-flex items-center gap-1">
+                <a href="/onboarding" className="font-semibold text-[var(--accent-burple-text)] underline inline-flex items-center gap-1">
                   complete your profile <ExternalLink className="w-3 h-3" />
                 </a>{' '}
                 to chat

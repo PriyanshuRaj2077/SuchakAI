@@ -108,7 +108,7 @@ export default function OnboardingPage() {
           }
           return;
         }
-      } catch { }
+      } catch {}
       const stored = localStorage.getItem('soochai_profile');
       if (stored) {
         try {
@@ -124,7 +124,7 @@ export default function OnboardingPage() {
           if (p.isRural !== undefined) setIsRural(p.isRural);
           if (p.hasDisability !== undefined) setHasDisability(p.hasDisability);
           if (p.interests) setInterests(p.interests);
-        } catch { }
+        } catch {}
       }
     };
     loadExisting();
@@ -206,7 +206,7 @@ export default function OnboardingPage() {
         spread: 70,
         origin: { y: 0.6 }
       });
-    } catch { }
+    } catch {}
 
     setTimeout(() => {
       router.push('/dashboard');
@@ -225,7 +225,7 @@ export default function OnboardingPage() {
               {googleUser.avatar ? (
                 <img src={googleUser.avatar} alt={googleUser.name} className="w-10 h-10 rounded-full object-cover" />
               ) : (
-                <div className="w-10 h-10 rounded-full bg-[#9fe870] flex items-center justify-center text-sm font-black text-[#0e0f0c]">
+                <div className="w-10 h-10 rounded-full bg-[#5865f2] flex items-center justify-center text-sm font-black text-white">
                   {googleUser.name.charAt(0)}
                 </div>
               )}
@@ -251,14 +251,14 @@ export default function OnboardingPage() {
         <div className="mb-8">
           <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-secondary)] mb-2.5">
             <span>Step {step} of 3</span>
-            <span className="wise-badge-positive inline-flex items-center gap-1.5 px-3 py-1">
+            <span className="burple-badge inline-flex items-center gap-1.5 px-3 py-1">
               <Sparkles className="h-3.5 w-3.5" />
               <span>{matchedPreviewCount} schemes currently matched</span>
             </span>
           </div>
-          <div className="h-2.5 w-full rounded-full bg-[var(--card-bg)] overflow-hidden">
+          <div className="h-2.5 w-full rounded-full bg-[var(--card-bg)] border border-[var(--border-subtle)] overflow-hidden">
             <div
-              className="h-full bg-[#9fe870] transition-all duration-300 rounded-full"
+              className="h-full bg-[#5865f2] transition-all duration-300 rounded-full"
               style={{ width: `${(step / 3) * 100}%` }}
             />
           </div>
@@ -271,7 +271,7 @@ export default function OnboardingPage() {
             <div className="space-y-6">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight flex items-center gap-2.5">
-                  <User className="h-6 w-6 text-[var(--accent-parrot)]" />
+                  <User className="h-6 w-6 text-[var(--accent-burple)]" />
                   <span>Personal Demographics</span>
                 </h2>
                 <p className="text-sm text-[var(--text-secondary)] mt-1">
@@ -326,10 +326,11 @@ export default function OnboardingPage() {
                         key={g}
                         type="button"
                         onClick={() => setGender(g)}
-                        className={`rounded-xl py-3 px-3 text-xs font-semibold capitalize border transition-colors ${gender === g
-                          ? 'bg-[#9fe870] text-[#0e0f0c] border-[#0e0f0c]'
-                          : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
-                          }`}
+                        className={`rounded-xl py-3 px-3 text-xs font-semibold capitalize border transition-colors ${
+                          gender === g
+                            ? 'bg-[#5865f2] text-white border-[#4752c4]'
+                            : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
+                        }`}
                       >
                         {g}
                       </button>
@@ -346,10 +347,11 @@ export default function OnboardingPage() {
                       key={c}
                       type="button"
                       onClick={() => setCategory(c)}
-                      className={`rounded-xl py-2.5 px-2 text-xs font-semibold border transition-colors ${category === c
-                        ? 'bg-[#9fe870] text-[#0e0f0c] border-[#0e0f0c]'
-                        : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
-                        }`}
+                      className={`rounded-xl py-2.5 px-2 text-xs font-semibold border transition-colors ${
+                        category === c
+                          ? 'bg-[#5865f2] text-white border-[#4752c4]'
+                          : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
+                      }`}
                     >
                       {c}
                     </button>
@@ -363,7 +365,7 @@ export default function OnboardingPage() {
             <div className="space-y-6">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight flex items-center gap-2.5">
-                  <Briefcase className="h-6 w-6 text-[var(--accent-parrot)]" />
+                  <Briefcase className="h-6 w-6 text-[var(--accent-burple)]" />
                   <span>Socio-Economic Background</span>
                 </h2>
                 <p className="text-sm text-[var(--text-secondary)] mt-1">
@@ -388,10 +390,11 @@ export default function OnboardingPage() {
                       key={occ.id}
                       type="button"
                       onClick={() => setOccupation(occ.id)}
-                      className={`rounded-xl p-3 text-xs font-semibold border text-left transition-colors ${occupation === occ.id
-                        ? 'bg-[#9fe870] text-[#0e0f0c] border-[#0e0f0c]'
-                        : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
-                        }`}
+                      className={`rounded-xl p-3 text-xs font-semibold border text-left transition-colors ${
+                        occupation === occ.id
+                          ? 'bg-[#5865f2] text-white border-[#4752c4]'
+                          : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
+                      }`}
                     >
                       {occ.label}
                     </button>
@@ -420,7 +423,7 @@ export default function OnboardingPage() {
 
                 <div>
                   <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
-                    Annual Household Income: <strong className="text-[var(--accent-parrot-text)]">₹{annualIncome.toLocaleString('en-IN')}</strong>
+                    Annual Household Income: <strong className="text-[var(--accent-burple-text)]">₹{annualIncome.toLocaleString('en-IN')}</strong>
                   </label>
                   <input
                     type="range"
@@ -429,7 +432,7 @@ export default function OnboardingPage() {
                     step={20000}
                     value={annualIncome}
                     onChange={(e) => setAnnualIncome(Number(e.target.value))}
-                    className="w-full h-2 bg-[var(--card-subtle)] rounded-lg appearance-none cursor-pointer accent-[#2ead4b] mt-3"
+                    className="w-full h-2 bg-[var(--card-subtle)] rounded-lg appearance-none cursor-pointer accent-[#5865f2] mt-3"
                   />
                   <div className="flex justify-between text-[11px] text-[var(--text-muted)] mt-2">
                     <span>₹30K</span>
@@ -446,7 +449,7 @@ export default function OnboardingPage() {
                     type="checkbox"
                     checked={isRural}
                     onChange={(e) => setIsRural(e.target.checked)}
-                    className="h-4 w-4 rounded accent-[#2ead4b]"
+                    className="h-4 w-4 rounded accent-[#5865f2]"
                   />
                   <span className="text-xs font-semibold text-[var(--text-primary)]">Residing in Rural / Gram Panchayat Area</span>
                 </label>
@@ -456,7 +459,7 @@ export default function OnboardingPage() {
                     type="checkbox"
                     checked={hasDisability}
                     onChange={(e) => setHasDisability(e.target.checked)}
-                    className="h-4 w-4 rounded accent-[#2ead4b]"
+                    className="h-4 w-4 rounded accent-[#5865f2]"
                   />
                   <span className="text-xs font-semibold text-[var(--text-primary)]">Differently Abled (PwD 40%+)</span>
                 </label>
@@ -468,7 +471,7 @@ export default function OnboardingPage() {
             <div className="space-y-6">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight flex items-center gap-2.5">
-                  <HeartHandshake className="h-6 w-6 text-[var(--accent-parrot)]" />
+                  <HeartHandshake className="h-6 w-6 text-[var(--accent-burple)]" />
                   <span>Your Opportunity Priorities</span>
                 </h2>
                 <p className="text-sm text-[var(--text-secondary)] mt-1">
@@ -484,20 +487,21 @@ export default function OnboardingPage() {
                       key={interest}
                       type="button"
                       onClick={() => toggleInterest(interest)}
-                      className={`p-4 rounded-2xl border text-left text-xs font-semibold transition-colors flex items-center justify-between ${selected
-                        ? 'bg-[#e2f6d5] text-[#163300] border-[#2ead4b] dark:bg-[#9fe870]/15 dark:text-[#9fe870]'
-                        : 'bg-[var(--card-subtle)] border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                        }`}
+                      className={`p-4 rounded-2xl border text-left text-xs font-semibold transition-colors flex items-center justify-between ${
+                        selected
+                          ? 'bg-[var(--accent-burple-badge-bg)] text-[var(--accent-burple-text)] border-[var(--accent-burple)]'
+                          : 'bg-[var(--card-subtle)] border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      }`}
                     >
                       <span>{interest}</span>
-                      {selected && <CheckCircle2 className="h-4 w-4 text-[var(--accent-parrot)] shrink-0" />}
+                      {selected && <CheckCircle2 className="h-4 w-4 text-[var(--accent-burple)] shrink-0" />}
                     </button>
                   );
                 })}
               </div>
 
-              <div className="p-4 wise-card-green flex items-center gap-3">
-                <Sparkles className="h-5 w-5 text-[var(--accent-parrot)] shrink-0" />
+              <div className="p-4 wise-card-burple flex items-center gap-3">
+                <Sparkles className="h-5 w-5 text-[var(--accent-burple)] shrink-0" />
                 <div className="text-xs">
                   <p className="font-semibold text-[var(--text-primary)]">Your personalized engine is ready</p>
                   <p className="text-[var(--text-secondary)]">Clicking finish populates your dashboard with ranked schemes and Gemini rationales.</p>
@@ -506,7 +510,6 @@ export default function OnboardingPage() {
             </div>
           )}
 
-          {/* Navigation Buttons */}
           <div className="mt-8 pt-5 border-t border-[var(--border-subtle)] flex items-center justify-between">
             {step > 1 ? (
               <button

@@ -1,111 +1,109 @@
 @import "tailwindcss";
 
 :root {
-  /* Wise-inspired Scandinavian Editorial Light Mode (Default per DESIGN.md) */
-  --wise-primary: #9fe870;
-  --wise-on-primary: #0e0f0c;
-  --wise-primary-active: #cdffad;
-  --wise-primary-neutral: #c5edab;
-  --wise-primary-pale: #e2f6d5;
+  /* Burple Editorial Palette (Light Default) */
+  --burple-primary: #5865f2;
+  --burple-active: #4752c4;
+  --burple-deep: #3b44b0;
+  --burple-bright: #8b95ff;
+  --burple-pale: #eef0ff;
+  --burple-border: #c7ccfa;
 
-  --wise-ink: #0e0f0c;
-  --wise-ink-deep: #163300;
-  --wise-body: #454745;
-  --wise-mute: #868685;
-  --wise-canvas: #ffffff;
-  --wise-canvas-soft: #e8ebe6;
+  --ink: #111322;
+  --ink-dark-surface: #161830;
+  --body: #4b4e68;
+  --mute: #7c809b;
+  --canvas: #ffffff;
+  --canvas-soft: #f4f5fb;
 
-  --wise-positive: #2ead4b;
-  --wise-positive-deep: #054d28;
-  --wise-warning: #ffd11a;
-  --wise-warning-deep: #b86700;
-  --wise-warning-content: #4a3b1c;
-  --wise-negative: #d03238;
-  --wise-negative-deep: #a72027;
-  --wise-negative-darkest: #a7000d;
-  --wise-negative-bg: #320707;
-  --wise-accent-orange: #ffc091;
-  --wise-accent-cyan: #38c8ff;
+  --positive: #16a34a;
+  --positive-deep: #166534;
+  --positive-bg: #ecfdf5;
+  --positive-border: #bbf7d0;
+
+  --warning-deep: #b45309;
+  --warning-content: #4a3b1c;
+  --negative-deep: #b91c1c;
 
   /* Semantic tokens wired across components */
-  --background: var(--wise-canvas-soft);
-  --panel-bg: var(--wise-canvas);
-  --card-bg: var(--wise-canvas);
-  --card-hover: #f7f9f6;
-  --card-subtle: var(--wise-canvas-soft);
-  --border-subtle: #d2d7cf;
-  --border-highlight: var(--wise-ink);
+  --background: var(--canvas-soft);
+  --panel-bg: var(--canvas);
+  --card-bg: var(--canvas);
+  --card-hover: #fafaff;
+  --card-subtle: #eff1f9;
+  --border-subtle: #e0e3f0;
+  --border-highlight: var(--burple-primary);
 
-  --accent-primary: var(--wise-primary);
-  --accent-primary-active: var(--wise-primary-active);
-  --accent-on-primary: var(--wise-on-primary);
-  --accent-parrot: var(--wise-positive);
-  --accent-parrot-text: var(--wise-positive-deep);
-  --accent-parrot-badge-bg: var(--wise-primary-pale);
-  --accent-parrot-badge-border: var(--wise-primary-neutral);
+  --accent-primary: var(--burple-primary);
+  --accent-primary-active: var(--burple-active);
+  --accent-on-primary: #ffffff;
+  --accent-parrot: var(--positive);
+  --accent-parrot-text: var(--positive-deep);
+  --accent-parrot-badge-bg: var(--positive-bg);
+  --accent-parrot-badge-border: var(--positive-border);
 
-  --accent-yellow: var(--wise-ink-deep);
-  --accent-yellow-text: var(--wise-ink-deep);
-  --accent-yellow-badge-bg: var(--wise-primary-pale);
-  --accent-yellow-badge-border: var(--wise-primary-neutral);
+  --accent-burple: var(--burple-primary);
+  --accent-burple-text: var(--burple-deep);
+  --accent-burple-badge-bg: var(--burple-pale);
+  --accent-burple-badge-border: var(--burple-border);
 
-  --text-primary: var(--wise-ink);
-  --text-secondary: var(--wise-body);
-  --text-muted: var(--wise-mute);
+  --text-primary: var(--ink);
+  --text-secondary: var(--body);
+  --text-muted: var(--mute);
 
-  --input-bg: var(--wise-canvas);
-  --input-border: var(--wise-ink);
+  --input-bg: var(--canvas);
+  --input-border: #cfd4e8;
 
-  --caution-icon: var(--wise-warning-deep);
-  --caution-label: var(--wise-warning-deep);
-  --caution-text: var(--wise-warning-content);
-  --caution-border: #f3d76d;
-  --caution-bg: #fff9db;
+  --caution-icon: var(--warning-deep);
+  --caution-label: var(--warning-deep);
+  --caution-text: var(--warning-content);
+  --caution-border: #fde68a;
+  --caution-bg: #fffbeb;
 
-  --negative-surface: #fdf2f2;
-  --negative-border: #f5c2c4;
-  --negative-text: var(--wise-negative-deep);
+  --negative-surface: #fef2f2;
+  --negative-border: #fecaca;
+  --negative-text: var(--negative-deep);
 }
 
-/* Optional Dark Polarity Mode (Ink canvas + Wise Green accents) */
+/* Dark Mode (Midnight Slate + Luminous Burple) */
 html.dark {
-  --background: #0e0f0c;
-  --panel-bg: #161813;
-  --card-bg: #1c1e18;
-  --card-hover: #24271f;
-  --card-subtle: #252820;
-  --border-subtle: #2f3329;
-  --border-highlight: #9fe870;
+  --background: #0d0f1a;
+  --panel-bg: #141728;
+  --card-bg: #191d33;
+  --card-hover: #202542;
+  --card-subtle: #222744;
+  --border-subtle: #2d3357;
+  --border-highlight: #8b95ff;
 
-  --accent-primary: #9fe870;
-  --accent-primary-active: #cdffad;
-  --accent-on-primary: #0e0f0c;
-  --accent-parrot: #9fe870;
-  --accent-parrot-text: #9fe870;
-  --accent-parrot-badge-bg: rgba(159, 232, 112, 0.14);
-  --accent-parrot-badge-border: rgba(159, 232, 112, 0.35);
+  --accent-primary: #5865f2;
+  --accent-primary-active: #6d78ff;
+  --accent-on-primary: #ffffff;
+  --accent-parrot: #4ade80;
+  --accent-parrot-text: #86efac;
+  --accent-parrot-badge-bg: rgba(34, 197, 94, 0.14);
+  --accent-parrot-badge-border: rgba(74, 222, 128, 0.32);
 
-  --accent-yellow: #9fe870;
-  --accent-yellow-text: #9fe870;
-  --accent-yellow-badge-bg: rgba(159, 232, 112, 0.14);
-  --accent-yellow-badge-border: rgba(159, 232, 112, 0.35);
+  --accent-burple: #8b95ff;
+  --accent-burple-text: #a5b4fc;
+  --accent-burple-badge-bg: rgba(88, 101, 242, 0.18);
+  --accent-burple-badge-border: rgba(139, 149, 255, 0.35);
 
-  --text-primary: #ffffff;
-  --text-secondary: #cfd4cb;
-  --text-muted: #8b9087;
+  --text-primary: #f8f9ff;
+  --text-secondary: #c2c6e0;
+  --text-muted: #888eb0;
 
-  --input-bg: #161813;
-  --input-border: #3a3f33;
+  --input-bg: #141728;
+  --input-border: #333a63;
 
-  --caution-icon: #ffd11a;
-  --caution-label: #ffd11a;
-  --caution-text: #f3efe0;
-  --caution-border: rgba(255, 209, 26, 0.35);
-  --caution-bg: rgba(74, 59, 28, 0.45);
+  --caution-icon: #fbbf24;
+  --caution-label: #fcd34d;
+  --caution-text: #fef3c7;
+  --caution-border: rgba(251, 191, 36, 0.35);
+  --caution-bg: rgba(120, 53, 15, 0.32);
 
-  --negative-surface: #320707;
-  --negative-border: rgba(208, 50, 56, 0.45);
-  --negative-text: #fda4a8;
+  --negative-surface: rgba(127, 29, 29, 0.3);
+  --negative-border: rgba(248, 113, 113, 0.35);
+  --negative-text: #fca5a5;
 }
 
 body {
@@ -118,74 +116,73 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Wise Display Typography (Weight 900 geometric headline voice) */
+/* Display Typography — crisp geometric headline without vertical line collision */
 .wise-display {
   font-family: var(--font-inter), var(--font-manrope), system-ui, -apple-system, sans-serif;
   font-weight: 900;
-  letter-spacing: -0.025em;
-  line-height: 0.94;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
 }
 
-/* Wise Surface Containers (24px canonical radius, contrast-driven elevation) */
+/* Canonical 24px Cards with crisp hairline definition & subtle elevation */
 .wise-canvas,
 .fin-canvas {
   background: var(--panel-bg);
+  border: 1px solid var(--border-subtle);
   border-radius: 24px;
 }
 
 .wise-card,
 .fin-card {
   background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
   border-radius: 24px;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 2px 12px -2px rgba(17, 19, 34, 0.04);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .wise-card:hover,
 .fin-card:hover {
   background: var(--card-hover);
+  border-color: var(--border-highlight);
   transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(88, 101, 242, 0.16);
 }
 
-.wise-card-sage {
-  background: var(--card-subtle);
+.wise-card-burple {
+  background: var(--accent-burple-badge-bg);
+  border: 1px solid var(--accent-burple-badge-border);
   border-radius: 24px;
 }
 
 .wise-card-green {
-  background: var(--wise-primary-pale);
-  color: var(--wise-ink);
+  background: var(--accent-parrot-badge-bg);
+  border: 1px solid var(--accent-parrot-badge-border);
+  color: var(--text-primary);
   border-radius: 24px;
-}
-
-html.dark .wise-card-green {
-  background: rgba(159, 232, 112, 0.14);
-  color: #ffffff;
 }
 
 .wise-card-dark,
 .fin-card-orange {
-  background: var(--wise-ink);
+  background: linear-gradient(145deg, #161830 0%, #1e2144 100%);
+  border: 1px solid #2d3263;
   color: #ffffff;
   border-radius: 24px;
+  box-shadow: 0 18px 36px -12px rgba(22, 24, 48, 0.35);
 }
 
-html.dark .wise-card-dark,
-html.dark .fin-card-orange {
-  background: #141710;
-  border: 1px solid #2f3329;
-}
-
-/* Canonical Wise Pill Buttons (24px pill-rectangle, ~48px touch target) */
+/* Burple Primary & Supporting Pill Buttons */
 .wise-btn-primary {
-  background-color: var(--wise-primary);
-  color: var(--wise-on-primary);
+  background-color: var(--accent-primary);
+  color: var(--accent-on-primary);
   font-weight: 600;
   border-radius: 24px;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .wise-btn-primary:hover:not(:disabled) {
-  background-color: var(--wise-primary-active);
+  background-color: var(--accent-primary-active);
+  box-shadow: 0 6px 18px -4px rgba(88, 101, 242, 0.45);
 }
 
 .wise-btn-secondary {
@@ -203,7 +200,7 @@ html.dark .fin-card-orange {
 .wise-btn-tertiary {
   background-color: var(--card-bg);
   color: var(--text-primary);
-  border: 1px solid var(--border-highlight);
+  border: 1px solid var(--border-subtle);
   font-weight: 600;
   border-radius: 24px;
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -211,6 +208,7 @@ html.dark .fin-card-orange {
 
 .wise-btn-tertiary:hover:not(:disabled) {
   background-color: var(--card-subtle);
+  border-color: var(--border-highlight);
 }
 
 .wise-input {
@@ -223,7 +221,8 @@ html.dark .fin-card-orange {
 
 .wise-input:focus {
   outline: none;
-  box-shadow: 0 0 0 2px var(--wise-primary);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.22);
 }
 
 .parrot-badge,
@@ -234,16 +233,10 @@ html.dark .fin-card-orange {
   border-radius: 9999px;
 }
 
-.yellow-badge {
-  background-color: var(--accent-yellow-badge-bg);
-  color: var(--accent-yellow-text);
-  border: 1px solid var(--accent-yellow-badge-border);
-  border-radius: 9999px;
-}
-
-.wise-badge-negative {
-  background-color: var(--wise-negative-bg);
-  color: #ffffff;
+.burple-badge {
+  background-color: var(--accent-burple-badge-bg);
+  color: var(--accent-burple-text);
+  border: 1px solid var(--accent-burple-badge-border);
   border-radius: 9999px;
 }
 
@@ -252,16 +245,13 @@ html.dark .fin-card-orange {
   width: 6px;
   height: 6px;
 }
-
 ::-webkit-scrollbar-track {
   background: var(--background);
 }
-
 ::-webkit-scrollbar-thumb {
   background: var(--border-subtle);
   border-radius: 9999px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
   background: var(--border-highlight);
 }

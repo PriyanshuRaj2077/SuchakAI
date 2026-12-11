@@ -67,7 +67,7 @@ export function AIEligibilityModal({ scheme, profile, matchResult, onClose }: AI
           <X className="h-4 w-4" />
         </button>
 
-        <div className="wise-badge-positive inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold mb-3">
+        <div className="burple-badge inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold mb-3">
           <Sparkles className="h-3.5 w-3.5" />
           <span>Gemini AI Policy Reasoning</span>
         </div>
@@ -100,7 +100,7 @@ export function AIEligibilityModal({ scheme, profile, matchResult, onClose }: AI
 
         {loading ? (
           <div className="py-12 flex flex-col items-center justify-center gap-3">
-            <Loader2 className="h-8 w-8 animate-spin text-[var(--accent-parrot)]" />
+            <Loader2 className="h-8 w-8 animate-spin text-[var(--accent-burple)]" />
             <p className="text-sm text-[var(--text-secondary)]">Gemini is translating official legal gazette rules for you...</p>
           </div>
         ) : (
@@ -152,7 +152,7 @@ export function AIEligibilityModal({ scheme, profile, matchResult, onClose }: AI
 
             <div className="p-4 rounded-2xl bg-[var(--card-subtle)]">
               <h4 className="font-semibold text-[var(--text-primary)] text-xs uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                <ArrowRight className="h-4 w-4 text-[var(--accent-parrot)]" />
+                <ArrowRight className="h-4 w-4 text-[var(--accent-burple)]" />
                 <span>Application Pathway</span>
               </h4>
               <div className="space-y-2 text-xs">
@@ -161,7 +161,7 @@ export function AIEligibilityModal({ scheme, profile, matchResult, onClose }: AI
                   'Submit the online registration form through the official government portal.'
                 ]).map((step, idx) => (
                   <div key={idx} className="flex items-center gap-2.5 rounded-xl bg-[var(--card-bg)] p-3 border border-[var(--border-subtle)] text-[var(--text-primary)]">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#9fe870] text-[#0e0f0c] text-xs font-bold shrink-0">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#5865f2] text-white text-xs font-bold shrink-0">
                       {idx + 1}
                     </span>
                     <span>{step}</span>
@@ -177,7 +177,7 @@ export function AIEligibilityModal({ scheme, profile, matchResult, onClose }: AI
             <ShieldCheck className="h-4 w-4 text-[var(--accent-parrot)]" />
             <span>Verified Official Gazette</span>
             {aiData?.source === 'gemini' ? (
-              <span className="wise-badge-positive inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-semibold">
+              <span className="burple-badge inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-semibold">
                 <Sparkles className="h-3 w-3" />
                 <span>Live Gemini</span>
               </span>

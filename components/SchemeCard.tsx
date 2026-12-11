@@ -11,7 +11,8 @@ import {
   AlertTriangle,
   ChevronRight,
   Building2,
-  ArrowUpRight
+  ArrowUpRight,
+  Bookmark
 } from 'lucide-react';
 import { AIEligibilityModal } from './AIEligibilityModal';
 
@@ -22,7 +23,7 @@ interface SchemeCardProps {
   isBookmarked?: boolean;
 }
 
-export function SchemeCard({ result, userProfile }: SchemeCardProps) {
+export function SchemeCard({ result, userProfile, onBookmarkToggle, isBookmarked }: SchemeCardProps) {
   const { scheme, matchScore, isEligible, whyItMatches, cautionNotes } = result;
   const [showAIModal, setShowAIModal] = useState(false);
 
@@ -34,7 +35,7 @@ export function SchemeCard({ result, userProfile }: SchemeCardProps) {
           <div className="flex items-center justify-between gap-2.5 mb-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--card-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)]">
-                <Building2 className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
+                <Building2 className="h-3.5 w-3.5 text-[var(--accent-burple)]" />
                 <span>{scheme.level === 'central' ? 'Central' : scheme.state}</span>
               </span>
               <span className="rounded-full bg-[var(--card-subtle)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
@@ -42,11 +43,30 @@ export function SchemeCard({ result, userProfile }: SchemeCardProps) {
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className={isEligible ? 'wise-badge-positive px-3 py-1 text-xs font-semibold inline-flex items-center gap-1' : 'rounded-full bg-[var(--card-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] inline-flex items-center gap-1'}>
+            <div className="flex items-center gap-1.5">
+              <span className={isEligible
+                ? 'burple-badge px-3 py-1 text-xs font-semibold inline-flex items-center gap-1'
+                : 'rounded-full bg-[var(--card-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] inline-flex items-center gap-1'
+              }>
                 <Sparkles className="h-3.5 w-3.5 shrink-0" />
                 <span>{matchScore}% Match</span>
               </span>
+
+              {onBookmarkToggle && (
+                <button
+                  type="button"
+                  onClick={() => onBookmarkToggle(scheme.id)}
+                  className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors shrink-0 ${
+                    isBookmarked
+                      ? 'bg-[#5865f2] text-white'
+                      : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                  title={isBookmarked ? 'Remove bookmark' : 'Save scheme'}
+                  aria-label={isBookmarked ? 'Remove bookmark' : 'Save scheme'}
+                >
+                  <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? 'fill-current' : ''}`} />
+                </button>
+              )}
 
               <Link
                 href={`/scheme/${scheme.id}`}
@@ -61,7 +81,7 @@ export function SchemeCard({ result, userProfile }: SchemeCardProps) {
           {/* Scheme Title & Ministry */}
           <div className="mb-4">
             <Link href={`/scheme/${scheme.id}`} className="block group/title">
-              <h3 className="text-xl font-semibold text-[var(--text-primary)] tracking-[-0.02em] leading-snug group-hover/title:underline">
+              <h3 className="text-xl font-semibold text-[var(--text-primary)] tracking-[-0.02em] leading-snug group-hover/title:text-[var(--accent-burple)] transition-colors">
                 {scheme.name}
               </h3>
             </Link>
@@ -77,7 +97,7 @@ export function SchemeCard({ result, userProfile }: SchemeCardProps) {
                 Direct Benefit Allocation
               </span>
               <div className="text-base font-semibold text-[var(--text-primary)] flex items-center gap-1.5 mt-0.5">
-                <IndianRupee className="h-4 w-4 text-[var(--accent-parrot)] shrink-0" />
+                <IndianRupee className="h-4 w-4 text-[var(--accent-burple)] shrink-0" />
                 <span>{scheme.benefitAmount || scheme.benefits[0]}</span>
               </div>
             </div>
@@ -96,7 +116,7 @@ export function SchemeCard({ result, userProfile }: SchemeCardProps) {
           {/* Eligibility Summary Box */}
           <div className="mb-5 rounded-2xl bg-[var(--card-subtle)] p-4">
             <div className="flex items-start gap-2.5 text-sm">
-              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#e2f6d5] text-[#054d28] dark:bg-[#9fe870]/20 dark:text-[#9fe870] shrink-0 mt-0.5">
+              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent-parrot-badge-bg)] text-[var(--accent-parrot-text)] shrink-0 mt-0.5">
                 <CheckCircle2 className="h-3.5 w-3.5" />
               </div>
               <div className="flex-1 min-w-0">
@@ -117,13 +137,13 @@ export function SchemeCard({ result, userProfile }: SchemeCardProps) {
           </div>
         </div>
 
-        {/* Footer Actions: Wise Pill CTAs */}
+        {/* Footer Actions */}
         <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={() => setShowAIModal(true)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] hover:underline py-1"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-burple-text)] hover:underline py-1"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[var(--accent-parrot)] shrink-0" />
+            <Sparkles className="h-3.5 w-3.5 text-[var(--accent-burple)] shrink-0" />
             <span>AI Reasoning Breakdown</span>
           </button>
 

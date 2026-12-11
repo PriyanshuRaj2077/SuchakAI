@@ -25,7 +25,7 @@ export default function SearchPage() {
       if (stored) {
         try {
           setProfile(JSON.parse(stored));
-        } catch { }
+        } catch {}
       }
     });
   }, []);
@@ -68,8 +68,8 @@ export default function SearchPage() {
               Explore active public welfare programs across Indian ministries and state departments.
             </p>
           </div>
-          <div className="wise-badge-positive inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2">
-            <span className="w-2 h-2 rounded-full bg-[#2ead4b]" />
+          <div className="burple-badge inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2">
+            <span className="w-2 h-2 rounded-full bg-[#5865f2]" />
             <span className="text-xs font-semibold">
               {filtered.length} of {SEED_SCHEMES.length} Schemes Available
             </span>
@@ -125,7 +125,7 @@ export default function SearchPage() {
                     <span className="rounded-full bg-[var(--card-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)]">
                       {scheme.level === 'central' ? 'Central' : scheme.state}
                     </span>
-                    <span className="text-xs font-semibold text-[var(--text-secondary)]">
+                    <span className="text-xs font-semibold text-[var(--accent-burple-text)]">
                       {scheme.categoryTag}
                     </span>
                   </div>
@@ -141,7 +141,7 @@ export default function SearchPage() {
 
                 <div className="mb-3">
                   <Link href={`/scheme/${scheme.id}`} className="block group/title">
-                    <h3 className="text-lg font-semibold text-[var(--text-primary)] group-hover/title:underline leading-snug">
+                    <h3 className="text-lg font-semibold text-[var(--text-primary)] group-hover/title:text-[var(--accent-burple)] transition-colors leading-snug">
                       {scheme.name}
                     </h3>
                   </Link>
@@ -160,7 +160,7 @@ export default function SearchPage() {
                       Benefit
                     </span>
                     <div className="font-semibold text-[var(--text-primary)] flex items-center gap-1 mt-0.5 text-sm">
-                      <IndianRupee className="h-3.5 w-3.5 text-[var(--accent-parrot)] shrink-0" />
+                      <IndianRupee className="h-3.5 w-3.5 text-[var(--accent-burple)] shrink-0" />
                       <span>{scheme.benefitAmount || scheme.benefits[0]}</span>
                     </div>
                   </div>

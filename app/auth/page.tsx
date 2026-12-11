@@ -75,11 +75,11 @@ function AuthPageInner() {
         <div className="w-full max-w-md wise-card p-8">
 
           <div className="text-center mb-8">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#e2f6d5] text-[#054d28] mb-4">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-burple-badge-bg)] text-[var(--accent-burple)] mb-4">
               <Sparkles className="h-6 w-6" />
             </div>
             <h1 className="text-3xl font-black text-[var(--text-primary)] tracking-tight">
-              Welcome to SuchakAI
+              Welcome to Suchak<span className="text-[var(--accent-burple)]">AI</span>
             </h1>
             <p className="text-sm text-[var(--text-secondary)] mt-2">
               Sign in to access your personalized scheme dashboard and saved benefits
@@ -160,7 +160,7 @@ function AuthPageInner() {
               onClick={() => {
                 document.cookie = 'suchakai_guest_session=true; path=/; max-age=604800; SameSite=Lax';
               }}
-              className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline transition-colors"
+              className="text-xs font-semibold text-[var(--accent-burple-text)] hover:underline transition-colors"
             >
               Set up a Custom Profile (No login required)
             </Link>
