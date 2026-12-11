@@ -5,6 +5,7 @@ import com.suchakai.backend.dto.SchemeMatchResponseDto;
 import com.suchakai.backend.dto.SchemeMatchResultDto;
 import com.suchakai.backend.dto.UserProfileDto;
 import com.suchakai.backend.repository.SchemeRepository;
+import com.suchakai.backend.util.NumberFormatUtils;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -153,8 +154,8 @@ public class SchemeMatchingService {
             breakdown.setIncomeMatched(true);
         } else {
             breakdown.setIncomeMatched(false);
-            cautionNotes.add("Annual family income ceiling is ₹" + formatIndianNumber(maxIncome)
-                    + " (your income: ₹" + formatIndianNumber(profileIncome) + ").");
+            cautionNotes.add("Annual family income ceiling is ₹" + NumberFormatUtils.formatIndianNumber(maxIncome)
+                    + " (your income: ₹" + NumberFormatUtils.formatIndianNumber(profileIncome) + ").");
         }
 
         // Calculate Weighted Match Score
@@ -260,28 +261,6 @@ public class SchemeMatchingService {
         result.setBreakdown(breakdown);
         result.setCautionNotes(cautionNotes.isEmpty() ? null : cautionNotes);
         return result;
-    }
-
-    private String formatIndianNumber(int value) {
-        if (value < 0) {
-            return "-" + formatIndianNumber(-value);
-        }
-        String digits = Integer.toString(value);
-        int len = digits.length();
-        if (len <= 3) {
-            return digits;
-        }
-        StringBuilder sb = new StringBuilder();
-        int firstGroup = len - 3;
-        for (int i = 0; i < firstGroup; i++) {
-            sb.append(digits.charAt(i));
-            int remaining = firstGroup - 1 - i;
-            if (remaining > 0 && remaining % 2 == 0) {
-                sb.append(',');
-            }
-        }
-        sb.append(',').append(digits, firstGroup, len);
-        return sb.toString();
     }
 
     private record CachedSchemes(List<SchemeDto> schemes, Instant loadedAt) {
