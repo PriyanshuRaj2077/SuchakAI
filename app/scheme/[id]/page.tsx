@@ -7,6 +7,7 @@ import { SEED_SCHEMES } from '@/lib/data/seed-schemes';
 import { evaluateSchemeEligibility } from '@/lib/matching';
 import { UserProfile } from '@/lib/types';
 import { AIExplanationResult } from '@/lib/gemini';
+import { API_BASE_URL } from '@/lib/api';
 import { 
   Building2, 
   Sparkles, 
@@ -65,7 +66,7 @@ export default function SchemeDetailPage({ params }: { params: Promise<{ id: str
     async function fetchAI() {
       try {
         setLoadingAI(true);
-        const res = await fetch(`/api/schemes/${scheme.id}/explain`, {
+        const res = await fetch(`${API_BASE_URL}/api/schemes/${scheme.id}/explain`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ profile })

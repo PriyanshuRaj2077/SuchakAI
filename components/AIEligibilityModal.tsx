@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Scheme, SchemeMatchResult, UserProfile } from '@/lib/types';
 import { AIExplanationResult } from '@/lib/gemini';
+import { API_BASE_URL } from '@/lib/api';
 import { 
   Sparkles, 
   X, 
@@ -34,7 +35,7 @@ export function AIEligibilityModal({ scheme, profile, matchResult, onClose }: AI
       }
       try {
         setLoading(true);
-        const res = await fetch(`/api/schemes/${scheme.id}/explain`, {
+        const res = await fetch(`${API_BASE_URL}/api/schemes/${scheme.id}/explain`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ profile }),

@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageCircle, X, Send, Loader2, ExternalLink, Copy, Check } from 'lucide-react';
 import { UserProfile } from '@/lib/types';
+import { API_BASE_URL } from '@/lib/api';
 
 export interface ChatMessage {
   id: string;
@@ -81,7 +82,7 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
     setError(null);
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
