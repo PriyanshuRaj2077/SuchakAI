@@ -150,3 +150,11 @@ export interface SchemeMatchResult {
   };
   cautionNotes?: string[];
 }
+
+export interface AIExplanationResult {
+  summary: string;
+  matchedPoints: string[];
+  watchouts: string[];
+  nextSteps: string[];
+  source: 'gemini' | 'rule_fallback';
+}

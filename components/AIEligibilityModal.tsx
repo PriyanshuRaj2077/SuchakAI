@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Scheme, SchemeMatchResult, UserProfile } from '@/lib/types';
-import { AIExplanationResult } from '@/lib/gemini';
+import { Scheme, SchemeMatchResult, UserProfile, AIExplanationResult } from '@/lib/types';
 import { API_BASE_URL } from '@/lib/api';
 import {
   Sparkles,

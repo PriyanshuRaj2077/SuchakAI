@@ -5,8 +5,7 @@ import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { SEED_SCHEMES } from '@/lib/data/seed-schemes';
 import { evaluateSchemeEligibility } from '@/lib/matching';
-import { UserProfile } from '@/lib/types';
-import { AIExplanationResult } from '@/lib/gemini';
+import { UserProfile, AIExplanationResult } from '@/lib/types';
 import { API_BASE_URL } from '@/lib/api';
 import {
   Building2,
