@@ -4,7 +4,7 @@ import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Navbar } from '@/components/Navbar';
-import { Sparkles, AlertCircle, Loader2, ShieldCheck } from 'lucide-react';
+import { Compass, AlertCircle, Loader2, ShieldCheck } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 function AuthPageInner() {
@@ -75,8 +75,8 @@ function AuthPageInner() {
         <div className="w-full max-w-md wise-card p-8">
 
           <div className="text-center mb-8">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-burple-badge-bg)] text-[var(--accent-burple)] mb-4">
-              <Sparkles className="h-6 w-6" />
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-burple-badge-bg)] text-[var(--accent-burple-text)] mb-4">
+              <Compass className="h-6 w-6" />
             </div>
             <h1 className="text-3xl font-black text-[var(--text-primary)] tracking-tight">
               Welcome to Suchak<span className="text-[var(--accent-burple)]">AI</span>

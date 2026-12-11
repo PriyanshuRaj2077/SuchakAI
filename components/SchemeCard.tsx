@@ -4,7 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { SchemeMatchResult, UserProfile } from '@/lib/types';
 import {
-  Sparkles,
+  Target,
+  ListChecks,
   Clock,
   IndianRupee,
   CheckCircle2,
@@ -45,10 +46,10 @@ export function SchemeCard({ result, userProfile, onBookmarkToggle, isBookmarked
 
             <div className="flex items-center gap-1.5">
               <span className={isEligible
-                ? 'burple-badge px-3 py-1 text-xs font-semibold inline-flex items-center gap-1'
-                : 'rounded-full bg-[var(--card-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] inline-flex items-center gap-1'
+                ? 'burple-badge px-3 py-1 text-xs font-semibold inline-flex items-center gap-1.5'
+                : 'rounded-full bg-[var(--card-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] inline-flex items-center gap-1.5'
               }>
-                <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                <Target className="h-3.5 w-3.5 shrink-0" />
                 <span>{matchScore}% Match</span>
               </span>
 
@@ -143,8 +144,8 @@ export function SchemeCard({ result, userProfile, onBookmarkToggle, isBookmarked
             onClick={() => setShowAIModal(true)}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-burple-text)] hover:underline py-1"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[var(--accent-burple)] shrink-0" />
-            <span>AI Reasoning Breakdown</span>
+            <ListChecks className="h-3.5 w-3.5 text-[var(--accent-burple)] shrink-0" />
+            <span>Eligibility Breakdown</span>
           </button>
 
           <div className="flex items-center gap-2">

@@ -15,7 +15,8 @@ import {
 import { POPULAR_INTERESTS, SEED_SCHEMES } from '@/lib/data/seed-schemes';
 import { rankSchemesForProfile } from '@/lib/matching';
 import {
-  Sparkles,
+  Target,
+  Compass,
   ArrowRight,
   ArrowLeft,
   CheckCircle2,
@@ -252,7 +253,7 @@ export default function OnboardingPage() {
           <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-secondary)] mb-2.5">
             <span>Step {step} of 3</span>
             <span className="burple-badge inline-flex items-center gap-1.5 px-3 py-1">
-              <Sparkles className="h-3.5 w-3.5" />
+              <Target className="h-3.5 w-3.5" />
               <span>{matchedPreviewCount} schemes currently matched</span>
             </span>
           </div>
@@ -501,10 +502,10 @@ export default function OnboardingPage() {
               </div>
 
               <div className="p-4 wise-card-burple flex items-center gap-3">
-                <Sparkles className="h-5 w-5 text-[var(--accent-burple)] shrink-0" />
+                <Compass className="h-5 w-5 text-[var(--accent-burple)] shrink-0" />
                 <div className="text-xs">
                   <p className="font-semibold text-[var(--text-primary)]">Your personalized engine is ready</p>
-                  <p className="text-[var(--text-secondary)]">Clicking finish populates your dashboard with ranked schemes and Gemini rationales.</p>
+                  <p className="text-[var(--text-secondary)]">Clicking finish populates your dashboard with ranked schemes and tailored eligibility rationales.</p>
                 </div>
               </div>
             </div>
@@ -538,7 +539,7 @@ export default function OnboardingPage() {
                 className="wise-btn-primary inline-flex items-center gap-2 px-7 py-3 text-sm"
               >
                 <span>Activate Dashboard ({matchedPreviewCount} Matches)</span>
-                <Sparkles className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" />
               </button>
             )}
           </div>

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Scheme, SchemeMatchResult, UserProfile, AIExplanationResult } from '@/lib/types';
 import { API_BASE_URL } from '@/lib/api';
 import {
-  Sparkles,
+  ListChecks,
   X,
   CheckCircle2,
   AlertCircle,
@@ -67,8 +67,8 @@ export function AIEligibilityModal({ scheme, profile, matchResult, onClose }: AI
         </button>
 
         <div className="burple-badge inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold mb-3">
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>Gemini AI Policy Reasoning</span>
+          <ListChecks className="h-3.5 w-3.5" />
+          <span>Policy Eligibility Breakdown</span>
         </div>
 
         <h2 className="text-2xl font-semibold text-[var(--text-primary)] tracking-tight pr-8">
@@ -177,7 +177,7 @@ export function AIEligibilityModal({ scheme, profile, matchResult, onClose }: AI
             <span>Verified Official Gazette</span>
             {aiData?.source === 'gemini' ? (
               <span className="burple-badge inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-semibold">
-                <Sparkles className="h-3 w-3" />
+                <CheckCircle2 className="h-3 w-3" />
                 <span>Live Gemini</span>
               </span>
             ) : (

@@ -9,7 +9,7 @@ import { UserProfile, AIExplanationResult } from '@/lib/types';
 import { API_BASE_URL } from '@/lib/api';
 import {
   Building2,
-  Sparkles,
+  ListChecks,
   ExternalLink,
   ArrowLeft,
   CheckCircle2,
@@ -99,10 +99,10 @@ export default function SchemeDetailPage({ params }: { params: Promise<{ id: str
           </Link>
 
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-[var(--card-bg)] border border-[var(--border-subtle)] px-3.5 py-1 text-xs font-semibold text-[var(--text-primary)]">
+            <span className="rounded-full bg-[var(--card-bg)] px-3.5 py-1 text-xs font-semibold text-[var(--text-primary)]">
               {scheme.categoryTag}
             </span>
-            <span className="rounded-full bg-[var(--card-bg)] border border-[var(--border-subtle)] px-3.5 py-1 text-xs font-semibold text-[var(--text-secondary)]">
+            <span className="rounded-full bg-[var(--card-bg)] px-3.5 py-1 text-xs font-semibold text-[var(--text-secondary)]">
               {scheme.level === 'central' ? 'Central Sector' : `${scheme.state} State`}
             </span>
           </div>
@@ -132,11 +132,11 @@ export default function SchemeDetailPage({ params }: { params: Promise<{ id: str
 
             {/* Midnight Burple Match Card */}
             <div className="wise-card-dark p-6 text-center shrink-0 min-w-[230px]">
-              <span className="text-xs font-semibold text-[#c7cbe8] block mb-1">Personal Match</span>
-              <div className="text-5xl font-black text-[#8b95ff]">
+              <span className="text-xs font-semibold text-[#d7dbf2] block mb-1">Personal Match</span>
+              <div className="text-5xl font-black text-white">
                 {matchResult.matchScore}%
               </div>
-              <div className="mt-2 text-xs font-semibold text-[#4ade80] flex items-center justify-center gap-1">
+              <div className="mt-2 text-xs font-semibold text-[#86efac] flex items-center justify-center gap-1">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 <span>{matchResult.isEligible ? 'Highly Eligible' : 'Conditionally Eligible'}</span>
               </div>
@@ -166,8 +166,8 @@ export default function SchemeDetailPage({ params }: { params: Promise<{ id: str
 
           <div className="wise-card p-6">
             <div className="burple-badge inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold mb-3">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>2. Why It Matches Your Profile ({loadingAI ? 'Analyzing...' : 'Gemini Reasoning'})</span>
+              <ListChecks className="h-3.5 w-3.5" />
+              <span>2. Why It Matches Your Profile ({loadingAI ? 'Analyzing...' : 'Eligibility Breakdown'})</span>
             </div>
 
             <p className="text-base font-medium text-[var(--text-primary)] mb-4 leading-relaxed">

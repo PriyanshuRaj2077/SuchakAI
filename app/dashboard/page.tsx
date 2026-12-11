@@ -9,7 +9,8 @@ import { SEED_SCHEMES } from '@/lib/data/seed-schemes';
 import { rankSchemesForProfile } from '@/lib/matching';
 import { createClient } from '@/lib/supabase/client';
 import {
-  Sparkles,
+  Target,
+  Landmark,
   Search,
   ArrowUpRight,
   SlidersHorizontal,
@@ -232,11 +233,11 @@ export default function DashboardPage() {
               <div className="lg:col-span-7 wise-card-dark p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-4">
-                    <span className="font-semibold uppercase tracking-wider text-[#e8eaf6]/75">
+                    <span className="font-semibold uppercase tracking-wider text-[#d7dbf2]">
                       Top Ranked Opportunity · Priority #1
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5865f2]/25 border border-[#8b95ff]/45 px-3 py-1 font-semibold text-[#c7d2fe]">
-                      <Sparkles className="h-3.5 w-3.5 text-[#8b95ff]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2b316b] px-3.5 py-1.5 font-semibold text-white">
+                      <Target className="h-3.5 w-3.5 text-[#9aa3ff]" />
                       <span>{topScheme.matchScore}% Match Score</span>
                     </span>
                   </div>
@@ -244,26 +245,26 @@ export default function DashboardPage() {
                   <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2 leading-tight">
                     {topScheme.scheme.name}
                   </h2>
-                  <p className="text-sm text-[#c7cbe8] line-clamp-2 leading-relaxed">
+                  <p className="text-sm text-[#e0e4ff] line-clamp-2 leading-relaxed">
                     {topScheme.scheme.description}
                   </p>
                 </div>
 
-                <div className="my-6 rounded-2xl bg-white/[0.07] border border-white/15 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="my-6 rounded-2xl bg-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs text-[#a5b4fc] block font-semibold">Why It Matched You</span>
+                    <span className="text-xs text-[#c7d2fe] block font-semibold">Why It Matched You</span>
                     <p className="text-sm font-normal text-white mt-1">{topScheme.whyItMatches}</p>
                   </div>
                   <div className="shrink-0 sm:text-right">
-                    <span className="text-xs text-[#a5b4fc] block font-semibold">Benefit Value</span>
-                    <span className="text-sm font-bold text-[#8b95ff]">
+                    <span className="text-xs text-[#c7d2fe] block font-semibold">Benefit Value</span>
+                    <span className="text-sm font-bold text-white">
                       {topScheme.scheme.benefitAmount || topScheme.scheme.benefits[0]}
                     </span>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                  <div className="flex items-center gap-2 text-xs text-[#c7cbe8]">
+                  <div className="flex items-center gap-2 text-xs text-[#e0e4ff]">
                     <ShieldCheck className="h-4 w-4 text-[#4ade80]" />
                     <span>Verified {topScheme.scheme.lastVerifiedDate}</span>
                   </div>
@@ -271,7 +272,7 @@ export default function DashboardPage() {
                   <div className="flex items-center gap-3">
                     <Link
                       href={`/scheme/${topScheme.scheme.id}`}
-                      className="px-5 py-2.5 rounded-[24px] border border-white/25 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+                      className="px-5 py-2.5 rounded-[24px] bg-white/15 text-white text-sm font-semibold hover:bg-white/25 transition-colors"
                     >
                       Full Details
                     </Link>
@@ -386,7 +387,7 @@ export default function DashboardPage() {
               <p className="text-xs text-[var(--text-secondary)] mt-2.5">Verified directly from gazette notices</p>
             </div>
 
-            <div className="pt-3 border-t border-[var(--accent-burple-badge-border)] text-xs text-[var(--text-secondary)] text-center">
+            <div className="pt-3 border-t border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] text-center">
               Profile: <strong className="text-[var(--text-primary)]">{profile.name}</strong>
             </div>
           </div>
@@ -395,7 +396,7 @@ export default function DashboardPage() {
             <div>
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider">
-                  <Sparkles className="h-3.5 w-3.5 text-[var(--accent-burple)]" />
+                  <Landmark className="h-4 w-4 text-[var(--accent-burple)]" />
                   <span>Public Policy Digest</span>
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)]" />

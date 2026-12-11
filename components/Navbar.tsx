@@ -189,7 +189,7 @@ export function Navbar({ currentProfile }: NavbarProps) {
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#5865f2] text-white text-[10px] font-bold flex items-center justify-center border border-[var(--panel-bg)]">
+                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#4f5be8] text-white text-[10px] font-bold flex items-center justify-center">
                   {unreadCount}
                 </span>
               )}

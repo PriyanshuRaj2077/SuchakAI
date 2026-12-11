@@ -1,28 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  /* Burple Editorial Palette (Light Default) */
-  --burple-primary: #5865f2;
-  --burple-active: #4752c4;
-  --burple-deep: #3b44b0;
-  --burple-bright: #8b95ff;
-  --burple-pale: #eef0ff;
-  --burple-border: #c7ccfa;
+  /* Burple Editorial Palette (Light Default, High Contrast) */
+  --burple-primary: #4f5be8;
+  --burple-active: #3f4ad1;
+  --burple-deep: #273094;
+  --burple-bright: #9aa3ff;
+  --burple-pale: #e6e9ff;
 
-  --ink: #111322;
-  --ink-dark-surface: #161830;
-  --body: #4b4e68;
-  --mute: #7c809b;
+  --ink: #0f1224;
+  --ink-dark-surface: #141733;
+  --body: #2d3148;
+  --mute: #525775;
   --canvas: #ffffff;
   --canvas-soft: #f4f5fb;
 
-  --positive: #16a34a;
-  --positive-deep: #166534;
-  --positive-bg: #ecfdf5;
-  --positive-border: #bbf7d0;
+  --positive: #15803d;
+  --positive-deep: #14532d;
+  --positive-bg: #dcfce7;
 
-  --warning-deep: #b45309;
-  --warning-content: #4a3b1c;
+  --warning-deep: #92400e;
+  --warning-content: #451a03;
   --negative-deep: #b91c1c;
 
   /* Semantic tokens wired across components */
@@ -30,8 +28,8 @@
   --panel-bg: var(--canvas);
   --card-bg: var(--canvas);
   --card-hover: #fafaff;
-  --card-subtle: #eff1f9;
-  --border-subtle: #e0e3f0;
+  --card-subtle: #ebedf7;
+  --border-subtle: #dcdfee;
   --border-highlight: var(--burple-primary);
 
   --accent-primary: var(--burple-primary);
@@ -40,70 +38,66 @@
   --accent-parrot: var(--positive);
   --accent-parrot-text: var(--positive-deep);
   --accent-parrot-badge-bg: var(--positive-bg);
-  --accent-parrot-badge-border: var(--positive-border);
 
   --accent-burple: var(--burple-primary);
   --accent-burple-text: var(--burple-deep);
   --accent-burple-badge-bg: var(--burple-pale);
-  --accent-burple-badge-border: var(--burple-border);
 
   --text-primary: var(--ink);
   --text-secondary: var(--body);
   --text-muted: var(--mute);
 
   --input-bg: var(--canvas);
-  --input-border: #cfd4e8;
+  --input-border: #c5cae0;
 
   --caution-icon: var(--warning-deep);
   --caution-label: var(--warning-deep);
   --caution-text: var(--warning-content);
-  --caution-border: #fde68a;
-  --caution-bg: #fffbeb;
+  --caution-border: #fcd34d;
+  --caution-bg: #fef3c7;
 
   --negative-surface: #fef2f2;
-  --negative-border: #fecaca;
+  --negative-border: #fca5a5;
   --negative-text: var(--negative-deep);
 }
 
-/* Dark Mode (Midnight Slate + Luminous Burple) */
+/* Dark Mode (Midnight Slate + High-Contrast Luminous Burple) */
 html.dark {
   --background: #0d0f1a;
   --panel-bg: #141728;
-  --card-bg: #191d33;
-  --card-hover: #202542;
-  --card-subtle: #222744;
+  --card-bg: #171b30;
+  --card-hover: #1e2340;
+  --card-subtle: #202542;
   --border-subtle: #2d3357;
-  --border-highlight: #8b95ff;
+  --border-highlight: #9aa3ff;
 
   --accent-primary: #5865f2;
   --accent-primary-active: #6d78ff;
   --accent-on-primary: #ffffff;
   --accent-parrot: #4ade80;
-  --accent-parrot-text: #86efac;
-  --accent-parrot-badge-bg: rgba(34, 197, 94, 0.14);
-  --accent-parrot-badge-border: rgba(74, 222, 128, 0.32);
+  --accent-parrot-text: #bbf7d0;
+  --accent-parrot-badge-bg: #143d26;
 
-  --accent-burple: #8b95ff;
-  --accent-burple-text: #a5b4fc;
-  --accent-burple-badge-bg: rgba(88, 101, 242, 0.18);
-  --accent-burple-badge-border: rgba(139, 149, 255, 0.35);
+  --accent-burple: #9aa3ff;
+  --accent-burple-text: #e0e4ff;
+  --accent-burple-badge-bg: #2a3066;
 
-  --text-primary: #f8f9ff;
-  --text-secondary: #c2c6e0;
-  --text-muted: #888eb0;
+  --text-primary: #ffffff;
+  --text-secondary: #d7dbf2;
+  --text-muted: #a6add1;
 
   --input-bg: #141728;
-  --input-border: #333a63;
+  --input-border: #3a4270;
 
   --caution-icon: #fbbf24;
-  --caution-label: #fcd34d;
+  --caution-label: #fde68a;
   --caution-text: #fef3c7;
-  --caution-border: rgba(251, 191, 36, 0.35);
-  --caution-bg: rgba(120, 53, 15, 0.32);
+  --caution-border: rgba(251, 191, 36, 0.4);
+  --caution-bg: rgba(120, 53, 15, 0.45);
 
-  --negative-surface: rgba(127, 29, 29, 0.3);
-  --negative-border: rgba(248, 113, 113, 0.35);
-  --negative-text: #fca5a5;
+  --negative-surface: rgba(127, 29, 29, 0.45);
+  --negative-border: rgba(248, 113, 113, 0.45);
+  --negative-text: #fecaca;
 }
 
 body {
@@ -116,7 +110,6 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Display Typography — crisp geometric headline without vertical line collision */
 .wise-display {
   font-family: var(--font-inter), var(--font-manrope), system-ui, -apple-system, sans-serif;
   font-weight: 900;
@@ -124,7 +117,6 @@ body {
   line-height: 1.04;
 }
 
-/* Canonical 24px Cards with crisp hairline definition & subtle elevation */
 .wise-canvas,
 .fin-canvas {
   background: var(--panel-bg);
@@ -137,7 +129,7 @@ body {
   background: var(--card-bg);
   border: 1px solid var(--border-subtle);
   border-radius: 24px;
-  box-shadow: 0 2px 12px -2px rgba(17, 19, 34, 0.04);
+  box-shadow: 0 2px 12px -2px rgba(15, 18, 36, 0.05);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -146,32 +138,30 @@ body {
   background: var(--card-hover);
   border-color: var(--border-highlight);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -8px rgba(88, 101, 242, 0.16);
+  box-shadow: 0 12px 28px -8px rgba(79, 91, 232, 0.18);
 }
 
+/* Borderless tinted cards */
 .wise-card-burple {
   background: var(--accent-burple-badge-bg);
-  border: 1px solid var(--accent-burple-badge-border);
   border-radius: 24px;
 }
 
 .wise-card-green {
   background: var(--accent-parrot-badge-bg);
-  border: 1px solid var(--accent-parrot-badge-border);
   color: var(--text-primary);
   border-radius: 24px;
 }
 
 .wise-card-dark,
 .fin-card-orange {
-  background: linear-gradient(145deg, #161830 0%, #1e2144 100%);
-  border: 1px solid #2d3263;
+  background: linear-gradient(145deg, #141733 0%, #1c2047 100%);
   color: #ffffff;
   border-radius: 24px;
-  box-shadow: 0 18px 36px -12px rgba(22, 24, 48, 0.35);
+  box-shadow: 0 18px 36px -12px rgba(20, 23, 51, 0.38);
 }
 
-/* Burple Primary & Supporting Pill Buttons */
+/* Primary & Supporting Pill Buttons */
 .wise-btn-primary {
   background-color: var(--accent-primary);
   color: var(--accent-on-primary);
@@ -182,7 +172,7 @@ body {
 
 .wise-btn-primary:hover:not(:disabled) {
   background-color: var(--accent-primary-active);
-  box-shadow: 0 6px 18px -4px rgba(88, 101, 242, 0.45);
+  box-shadow: 0 6px 18px -4px rgba(79, 91, 232, 0.45);
 }
 
 .wise-btn-secondary {
@@ -216,27 +206,25 @@ body {
   color: var(--text-primary);
   border: 1px solid var(--input-border);
   border-radius: 12px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .wise-input:focus {
   outline: none;
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.22);
 }
 
+/* Borderless high-contrast badges (zero outer ring) */
 .parrot-badge,
 .wise-badge-positive {
   background-color: var(--accent-parrot-badge-bg);
   color: var(--accent-parrot-text);
-  border: 1px solid var(--accent-parrot-badge-border);
   border-radius: 9999px;
 }
 
 .burple-badge {
   background-color: var(--accent-burple-badge-bg);
   color: var(--accent-burple-text);
-  border: 1px solid var(--accent-burple-badge-border);
   border-radius: 9999px;
 }
 
