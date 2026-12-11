@@ -48,12 +48,14 @@ export default function SchemeDetailPage({ params }: { params: Promise<{ id: str
   const scheme = SEED_SCHEMES.find(s => s.id === schemeId || s.slug === schemeId) || SEED_SCHEMES[0];
 
   useEffect(() => {
-    const stored = localStorage.getItem('soochai_profile');
-    if (stored) {
-      try {
-        setProfile(JSON.parse(stored));
-      } catch {}
-    }
+    Promise.resolve().then(() => {
+      const stored = localStorage.getItem('soochai_profile');
+      if (stored) {
+        try {
+          setProfile(JSON.parse(stored));
+        } catch { }
+      }
+    });
   }, []);
 
   const matchResult = evaluateSchemeEligibility(scheme, profile);

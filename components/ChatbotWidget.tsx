@@ -25,6 +25,10 @@ const QUICK_SUGGESTIONS = [
   { text: 'What are benefits?', icon: '💰' },
 ];
 
+function nowTimestamp(): number {
+  return Date.now();
+}
+
 export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -36,14 +40,16 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
   const [sessionId] = useState(() => `chat_${Date.now()}_${Math.random().toString(36).slice(2)}`);
 
   useEffect(() => {
-    const stored = sessionStorage.getItem(`suchakAI_chat_${sessionId}`);
-    if (stored) {
-      try {
-        setMessages(JSON.parse(stored));
-      } catch {
-        // Ignore parse errors
+    Promise.resolve().then(() => {
+      const stored = sessionStorage.getItem(`suchakAI_chat_${sessionId}`);
+      if (stored) {
+        try {
+          setMessages(JSON.parse(stored));
+        } catch {
+          // Ignore parse errors
+        }
       }
-    }
+    });
   }, [sessionId]);
 
   useEffect(() => {
@@ -66,11 +72,12 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
     const cleanText = text.trim();
     if (!cleanText || !currentProfile) return;
 
+    const ts = nowTimestamp();
     const userMessage: ChatMessage = {
-      id: `msg_${Date.now()}`,
+      id: `msg_${ts}`,
       role: 'user',
       content: cleanText,
-      timestamp: Date.now(),
+      timestamp: ts,
     };
 
     setMessages(prev => [...prev, userMessage]);
@@ -96,11 +103,12 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
 
       const data = await response.json();
 
+      const replyTs = nowTimestamp();
       const assistantMessage: ChatMessage = {
-        id: `msg_${Date.now() + 1}`,
+        id: `msg_${replyTs + 1}`,
         role: 'assistant',
         content: data.response,
-        timestamp: Date.now(),
+        timestamp: replyTs,
         source: data.source || 'gemini',
         schemes: data.schemes || [],
       };
@@ -110,11 +118,12 @@ export function ChatbotWidget({ currentProfile }: ChatbotWidgetProps) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to get response';
       setError(errorMessage);
 
+      const errTs = nowTimestamp();
       const errorMsg: ChatMessage = {
-        id: `msg_${Date.now() + 1}`,
+        id: `msg_${errTs + 1}`,
         role: 'assistant',
         content: `I apologize, but I encountered an error: ${errorMessage}. Please try again or check your internet connection.`,
-        timestamp: Date.now(),
+        timestamp: errTs,
       };
       setMessages(prev => [...prev, errorMsg]);
     } finally {

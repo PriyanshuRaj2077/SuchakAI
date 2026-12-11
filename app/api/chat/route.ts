@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { SEED_SCHEMES } from '@/lib/data/seed-schemes';
-import { UserProfile } from '@/lib/types';
+import { SchemeMatchResult, UserProfile } from '@/lib/types';
 import { rankSchemesForProfile } from '@/lib/matching';
 
 // Helper to get or instantiate GoogleGenerativeAI client dynamically
@@ -153,7 +153,7 @@ User's question: "${message}"`;
 function generateRuleBasedResponse(
   question: string,
   profile: UserProfile,
-  eligibleSchemes: any[]
+  eligibleSchemes: SchemeMatchResult[]
 ): string {
   const q = question.toLowerCase();
 

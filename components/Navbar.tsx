@@ -13,23 +13,22 @@ interface NavbarProps {
 export function Navbar({ currentProfile }: NavbarProps) {
   const pathname = usePathname();
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileMenuPath, setMobileMenuPath] = useState<string | null>(null);
+  const mobileMenuOpen = mobileMenuPath === pathname;
 
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    const saved = localStorage.getItem('suchakai_theme') as 'dark' | 'light' | null;
-    const initialTheme = saved === 'dark' ? 'dark' : 'light';
-    setTheme(initialTheme);
-    if (initialTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-    } else {
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-    }
+    Promise.resolve().then(() => {
+      const saved = localStorage.getItem('suchakai_theme') as 'dark' | 'light' | null;
+      const initialTheme = saved === 'dark' ? 'dark' : 'light';
+      setTheme(initialTheme);
+      if (initialTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+      } else {
+        document.documentElement.classList.add('light');
+        document.documentElement.classList.remove('dark');
+      }
+    });
   }, []);
 
   const toggleTheme = () => {
@@ -140,11 +139,10 @@ export function Navbar({ currentProfile }: NavbarProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`px-4 py-2 rounded-[24px] text-sm font-semibold transition-colors ${
-                  isActive
-                    ? 'bg-[#e2f6d5] text-[#163300] dark:bg-[#9fe870]/15 dark:text-[#9fe870]'
-                    : 'text-[var(--text-primary)] hover:bg-[var(--card-subtle)]'
-                }`}
+                className={`px-4 py-2 rounded-[24px] text-sm font-semibold transition-colors ${isActive
+                  ? 'bg-[#e2f6d5] text-[#163300] dark:bg-[#9fe870]/15 dark:text-[#9fe870]'
+                  : 'text-[var(--text-primary)] hover:bg-[var(--card-subtle)]'
+                  }`}
               >
                 {item.label}
               </Link>
@@ -180,11 +178,10 @@ export function Navbar({ currentProfile }: NavbarProps) {
           <div className="relative">
             <button
               onClick={() => setNotificationsOpen(prev => !prev)}
-              className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors relative ${
-                notificationsOpen
-                  ? 'bg-[#0e0f0c] text-white dark:bg-[#9fe870] dark:text-[#0e0f0c]'
-                  : 'bg-[var(--card-subtle)] text-[var(--text-primary)] hover:bg-[var(--border-subtle)]'
-              }`}
+              className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors relative ${notificationsOpen
+                ? 'bg-[#0e0f0c] text-white dark:bg-[#9fe870] dark:text-[#0e0f0c]'
+                : 'bg-[var(--card-subtle)] text-[var(--text-primary)] hover:bg-[var(--border-subtle)]'
+                }`}
               title="Notifications"
               aria-label="Toggle notifications"
             >
@@ -231,9 +228,8 @@ export function Navbar({ currentProfile }: NavbarProps) {
                           markAsRead(n.id);
                           setNotificationsOpen(false);
                         }}
-                        className={`p-4 flex items-start gap-3 hover:bg-[var(--card-hover)] transition-colors block ${
-                          n.unread ? 'bg-[#e2f6d5]/35 dark:bg-[#9fe870]/5' : ''
-                        }`}
+                        className={`p-4 flex items-start gap-3 hover:bg-[var(--card-hover)] transition-colors block ${n.unread ? 'bg-[#e2f6d5]/35 dark:bg-[#9fe870]/5' : ''
+                          }`}
                       >
                         <span
                           className="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0"
@@ -279,7 +275,7 @@ export function Navbar({ currentProfile }: NavbarProps) {
           </Link>
 
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => setMobileMenuPath(mobileMenuOpen ? null : pathname)}
             className="md:hidden flex h-10 w-10 items-center justify-center rounded-full bg-[var(--card-subtle)] text-[var(--text-primary)]"
             title="Toggle Menu"
             aria-label="Toggle navigation menu"
@@ -298,12 +294,11 @@ export function Navbar({ currentProfile }: NavbarProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-4 py-3 rounded-[16px] text-sm font-semibold transition-colors flex items-center justify-between ${
-                    isActive
-                      ? 'bg-[#e2f6d5] text-[#163300] dark:bg-[#9fe870]/15 dark:text-[#9fe870]'
-                      : 'text-[var(--text-primary)] hover:bg-[var(--card-subtle)]'
-                  }`}
+                  onClick={() => setMobileMenuPath(null)}
+                  className={`px-4 py-3 rounded-[16px] text-sm font-semibold transition-colors flex items-center justify-between ${isActive
+                    ? 'bg-[#e2f6d5] text-[#163300] dark:bg-[#9fe870]/15 dark:text-[#9fe870]'
+                    : 'text-[var(--text-primary)] hover:bg-[var(--card-subtle)]'
+                    }`}
                 >
                   <span>{item.label}</span>
                   {isActive && <span className="text-xs font-semibold">Active</span>}

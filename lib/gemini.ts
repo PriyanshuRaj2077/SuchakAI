@@ -92,7 +92,7 @@ Output ONLY a JSON object with this exact structure:
           },
         });
         response = await model20.generateContent(prompt);
-      } catch (err20) {
+      } catch {
         const model15 = genAI.getGenerativeModel({
           model: 'gemini-1.5-flash',
           generationConfig: {

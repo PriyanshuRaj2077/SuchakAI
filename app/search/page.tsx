@@ -20,12 +20,14 @@ export default function SearchPage() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
 
   useEffect(() => {
-    const stored = localStorage.getItem('soochai_profile');
-    if (stored) {
-      try {
-        setProfile(JSON.parse(stored));
-      } catch { }
-    }
+    Promise.resolve().then(() => {
+      const stored = localStorage.getItem('soochai_profile');
+      if (stored) {
+        try {
+          setProfile(JSON.parse(stored));
+        } catch { }
+      }
+    });
   }, []);
 
   const categories = useMemo(() => {

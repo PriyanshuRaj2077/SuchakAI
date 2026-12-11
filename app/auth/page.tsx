@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Navbar } from '@/components/Navbar';
@@ -11,12 +11,7 @@ function AuthPageInner() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const searchParams = useSearchParams();
-
-  useEffect(() => {
-    if (searchParams.get('error') === 'auth_failed') {
-      setErrorMsg('Google sign-in failed. Please try again.');
-    }
-  }, [searchParams]);
+  const displayError = errorMsg || (searchParams.get('error') === 'auth_failed' ? 'Google sign-in failed. Please try again.' : '');
 
   const router = useRouter();
 
@@ -91,10 +86,10 @@ function AuthPageInner() {
             </p>
           </div>
 
-          {errorMsg && (
+          {displayError && (
             <div className="mb-5 rounded-2xl bg-[var(--negative-surface)] p-4 border border-[var(--negative-border)] flex items-start gap-2 text-xs text-[var(--negative-text)]">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-              <span>{errorMsg}</span>
+              <span>{displayError}</span>
             </div>
           )}
 

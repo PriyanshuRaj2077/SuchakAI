@@ -77,8 +77,10 @@ export default function DashboardPage() {
       if (stored) { try { setProfile(JSON.parse(stored)); } catch {} }
     };
     loadProfile();
-    const saved = localStorage.getItem('soochai_saved');
-    if (saved) { try { setSavedSchemeIds(JSON.parse(saved)); } catch {} }
+    Promise.resolve().then(() => {
+      const saved = localStorage.getItem('soochai_saved');
+      if (saved) { try { setSavedSchemeIds(JSON.parse(saved)); } catch {} }
+    });
   }, []);
 
   const handleToggleBookmark = (schemeId: string) => {

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Navbar } from '@/components/Navbar';
@@ -76,7 +76,6 @@ export default function OnboardingPage() {
   const [hasDisability, setHasDisability] = useState(false);
   const [interests, setInterests] = useState<string[]>([]);
 
-  const [matchedPreviewCount, setMatchedPreviewCount] = useState(0);
   const [googleUser, setGoogleUser] = useState<{ email: string; avatar: string; name: string } | null>(null);
 
   useEffect(() => {
@@ -109,7 +108,7 @@ export default function OnboardingPage() {
           }
           return;
         }
-      } catch {}
+      } catch { }
       const stored = localStorage.getItem('soochai_profile');
       if (stored) {
         try {
@@ -125,13 +124,13 @@ export default function OnboardingPage() {
           if (p.isRural !== undefined) setIsRural(p.isRural);
           if (p.hasDisability !== undefined) setHasDisability(p.hasDisability);
           if (p.interests) setInterests(p.interests);
-        } catch {}
+        } catch { }
       }
     };
     loadExisting();
   }, []);
 
-  useEffect(() => {
+  const matchedPreviewCount = useMemo(() => {
     const draftProfile: UserProfile = {
       name,
       age,
@@ -145,10 +144,7 @@ export default function OnboardingPage() {
       hasDisability,
       interests
     };
-
-    const results = rankSchemesForProfile(SEED_SCHEMES, draftProfile);
-    const eligibleCount = results.filter(r => r.isEligible).length;
-    setMatchedPreviewCount(eligibleCount);
+    return rankSchemesForProfile(SEED_SCHEMES, draftProfile).filter(r => r.isEligible).length;
   }, [name, age, gender, state, category, occupation, education, annualIncome, isRural, hasDisability, interests]);
 
   const toggleInterest = (item: string) => {
@@ -210,7 +206,7 @@ export default function OnboardingPage() {
         spread: 70,
         origin: { y: 0.6 }
       });
-    } catch {}
+    } catch { }
 
     setTimeout(() => {
       router.push('/dashboard');
@@ -330,11 +326,10 @@ export default function OnboardingPage() {
                         key={g}
                         type="button"
                         onClick={() => setGender(g)}
-                        className={`rounded-xl py-3 px-3 text-xs font-semibold capitalize border transition-colors ${
-                          gender === g
-                            ? 'bg-[#9fe870] text-[#0e0f0c] border-[#0e0f0c]'
-                            : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
-                        }`}
+                        className={`rounded-xl py-3 px-3 text-xs font-semibold capitalize border transition-colors ${gender === g
+                          ? 'bg-[#9fe870] text-[#0e0f0c] border-[#0e0f0c]'
+                          : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
+                          }`}
                       >
                         {g}
                       </button>
@@ -351,11 +346,10 @@ export default function OnboardingPage() {
                       key={c}
                       type="button"
                       onClick={() => setCategory(c)}
-                      className={`rounded-xl py-2.5 px-2 text-xs font-semibold border transition-colors ${
-                        category === c
-                          ? 'bg-[#9fe870] text-[#0e0f0c] border-[#0e0f0c]'
-                          : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
-                      }`}
+                      className={`rounded-xl py-2.5 px-2 text-xs font-semibold border transition-colors ${category === c
+                        ? 'bg-[#9fe870] text-[#0e0f0c] border-[#0e0f0c]'
+                        : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
+                        }`}
                     >
                       {c}
                     </button>
@@ -394,11 +388,10 @@ export default function OnboardingPage() {
                       key={occ.id}
                       type="button"
                       onClick={() => setOccupation(occ.id)}
-                      className={`rounded-xl p-3 text-xs font-semibold border text-left transition-colors ${
-                        occupation === occ.id
-                          ? 'bg-[#9fe870] text-[#0e0f0c] border-[#0e0f0c]'
-                          : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
-                      }`}
+                      className={`rounded-xl p-3 text-xs font-semibold border text-left transition-colors ${occupation === occ.id
+                        ? 'bg-[#9fe870] text-[#0e0f0c] border-[#0e0f0c]'
+                        : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
+                        }`}
                     >
                       {occ.label}
                     </button>
@@ -491,11 +484,10 @@ export default function OnboardingPage() {
                       key={interest}
                       type="button"
                       onClick={() => toggleInterest(interest)}
-                      className={`p-4 rounded-2xl border text-left text-xs font-semibold transition-colors flex items-center justify-between ${
-                        selected
-                          ? 'bg-[#e2f6d5] text-[#163300] border-[#2ead4b] dark:bg-[#9fe870]/15 dark:text-[#9fe870]'
-                          : 'bg-[var(--card-subtle)] border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                      }`}
+                      className={`p-4 rounded-2xl border text-left text-xs font-semibold transition-colors flex items-center justify-between ${selected
+                        ? 'bg-[#e2f6d5] text-[#163300] border-[#2ead4b] dark:bg-[#9fe870]/15 dark:text-[#9fe870]'
+                        : 'bg-[var(--card-subtle)] border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        }`}
                     >
                       <span>{interest}</span>
                       {selected && <CheckCircle2 className="h-4 w-4 text-[var(--accent-parrot)] shrink-0" />}
