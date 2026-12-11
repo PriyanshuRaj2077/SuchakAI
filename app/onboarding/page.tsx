@@ -4,23 +4,23 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Navbar } from '@/components/Navbar';
-import { 
-  IndianState, 
-  Category, 
-  Occupation, 
-  EducationLevel, 
-  Gender, 
-  UserProfile 
+import {
+  IndianState,
+  Category,
+  Occupation,
+  EducationLevel,
+  Gender,
+  UserProfile
 } from '@/lib/types';
 import { POPULAR_INTERESTS, SEED_SCHEMES } from '@/lib/data/seed-schemes';
 import { rankSchemesForProfile } from '@/lib/matching';
-import { 
-  Sparkles, 
-  ArrowRight, 
-  ArrowLeft, 
-  CheckCircle2, 
-  User, 
-  Briefcase, 
+import {
+  Sparkles,
+  ArrowRight,
+  ArrowLeft,
+  CheckCircle2,
+  User,
+  Briefcase,
   HeartHandshake
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -64,7 +64,6 @@ export default function OnboardingPage() {
   const router = useRouter();
   const [step, setStep] = useState(1);
 
-  // Form State
   const [name, setName] = useState('');
   const [age, setAge] = useState<number>(24);
   const [gender, setGender] = useState<Gender>('female');
@@ -77,28 +76,22 @@ export default function OnboardingPage() {
   const [hasDisability, setHasDisability] = useState(false);
   const [interests, setInterests] = useState<string[]>([]);
 
-  // Real-time matched preview count
   const [matchedPreviewCount, setMatchedPreviewCount] = useState(0);
-  // Google account info
   const [googleUser, setGoogleUser] = useState<{ email: string; avatar: string; name: string } | null>(null);
 
-  // Load existing profile — Supabase for logged-in, localStorage for guests
   useEffect(() => {
     const loadExisting = async () => {
       try {
         const supabase = createClient();
         const { data: { user } } = await supabase.auth.getUser();
         if (user) {
-          // Set Google account info
           setGoogleUser({
             email: user.email || '',
             avatar: user.user_metadata?.avatar_url || user.user_metadata?.picture || '',
             name: user.user_metadata?.full_name || user.user_metadata?.name || '',
           });
-          // Pre-fill name from Google
           const googleName = user.user_metadata?.full_name || user.user_metadata?.name || '';
           if (googleName) setName(googleName);
-          // Load Supabase profile
           const { data: dbProfile } = await supabase
             .from('profiles').select('*').eq('id', user.id).single();
           if (dbProfile) {
@@ -117,7 +110,6 @@ export default function OnboardingPage() {
           return;
         }
       } catch {}
-      // Guest fallback
       const stored = localStorage.getItem('soochai_profile');
       if (stored) {
         try {
@@ -139,8 +131,6 @@ export default function OnboardingPage() {
     loadExisting();
   }, []);
 
-
-  // Update live preview count on every input change
   useEffect(() => {
     const draftProfile: UserProfile = {
       name,
@@ -189,7 +179,6 @@ export default function OnboardingPage() {
       window.dispatchEvent(new Event('soochai_profile_updated'));
     }
 
-    // Persist to Supabase profiles table if authenticated
     try {
       const supabase = createClient();
       const { data: { user } } = await supabase.auth.getUser();
@@ -214,8 +203,7 @@ export default function OnboardingPage() {
     } catch (err) {
       console.warn('Could not sync profile to Supabase:', err);
     }
-    
-    // Celebration effect
+
     try {
       confetti({
         particleCount: 100,
@@ -230,24 +218,23 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)] flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)] flex flex-col transition-colors duration-200">
       <Navbar currentProfile={{ name, age, gender, state, category, occupation, education, annualIncome, isRural, hasDisability, interests }} />
 
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12 flex-1">
 
-        {/* Account Section — merged with Citizen Profile */}
         {googleUser && (
-          <div className="mb-6 fin-canvas p-5 flex items-center justify-between gap-4">
+          <div className="mb-6 wise-card p-5 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               {googleUser.avatar ? (
-                <img src={googleUser.avatar} alt={googleUser.name} className="w-10 h-10 rounded-full border-2 border-[var(--border-subtle)] object-cover" />
+                <img src={googleUser.avatar} alt={googleUser.name} className="w-10 h-10 rounded-full object-cover" />
               ) : (
-                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-sm font-extrabold text-zinc-950">
+                <div className="w-10 h-10 rounded-full bg-[#9fe870] flex items-center justify-center text-sm font-black text-[#0e0f0c]">
                   {googleUser.name.charAt(0)}
                 </div>
               )}
               <div>
-                <p className="text-sm font-bold text-[var(--text-primary)]">{googleUser.name}</p>
+                <p className="text-sm font-semibold text-[var(--text-primary)]">{googleUser.name}</p>
                 <p className="text-xs text-[var(--text-muted)]">{googleUser.email}</p>
               </div>
             </div>
@@ -257,42 +244,41 @@ export default function OnboardingPage() {
                 await supabase.auth.signOut();
                 router.push('/auth');
               }}
-              className="text-xs font-semibold text-red-500 hover:text-red-400 border border-red-500/30 hover:border-red-400/50 px-3 py-1.5 rounded-full transition-colors"
+              className="text-xs font-semibold text-[var(--negative-text)] border border-[var(--negative-border)] px-4 py-2 rounded-full hover:bg-[var(--negative-surface)] transition-colors"
             >
               Sign Out
             </button>
           </div>
         )}
-        
-        {/* Progress Tracker Bar */}
+
+        {/* Progress Tracker */}
         <div className="mb-8">
-          <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-secondary)] mb-2">
+          <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-secondary)] mb-2.5">
             <span>Step {step} of 3</span>
-            <span className="text-[var(--accent-parrot-text)] flex items-center gap-1 font-bold">
-              <Sparkles className="h-3.5 w-3.5 text-[#22e55e]" />
-              {matchedPreviewCount} schemes currently matched!
+            <span className="wise-badge-positive inline-flex items-center gap-1.5 px-3 py-1">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>{matchedPreviewCount} schemes currently matched</span>
             </span>
           </div>
-          <div className="h-2 w-full rounded-full bg-[var(--card-subtle)] overflow-hidden">
-            <div 
-              className="h-full bg-gradient-to-r from-[#ff451a] to-[#22e55e] transition-all duration-300"
+          <div className="h-2.5 w-full rounded-full bg-[var(--card-bg)] overflow-hidden">
+            <div
+              className="h-full bg-[#9fe870] transition-all duration-300 rounded-full"
               style={{ width: `${(step / 3) * 100}%` }}
             />
           </div>
         </div>
 
         {/* Step Container */}
-        <div className="fin-canvas p-6 sm:p-8">
-          
-          {/* STEP 1: Basic Demographics */}
+        <div className="wise-card p-6 sm:p-8">
+
           {step === 1 && (
-            <div className="space-y-6 animate-in fade-in duration-200">
+            <div className="space-y-6">
               <div>
-                <h2 className="text-2xl font-bold text-[var(--text-primary)] tracking-tight flex items-center gap-2">
-                  <User className="h-6 w-6 text-[#ff451a]" />
+                <h2 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight flex items-center gap-2.5">
+                  <User className="h-6 w-6 text-[var(--accent-parrot)]" />
                   <span>Personal Demographics</span>
                 </h2>
-                <p className="text-xs text-[var(--text-secondary)] mt-1">
+                <p className="text-sm text-[var(--text-secondary)] mt-1">
                   Tell us who you are so we can filter state-level and age-dependent public schemes.
                 </p>
               </div>
@@ -304,7 +290,7 @@ export default function OnboardingPage() {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-2xl bg-[var(--panel-bg)] border border-[var(--border-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#ff451a]"
+                    className="w-full wise-input px-4 py-3 text-base"
                     placeholder="e.g. Priya Sharma"
                   />
                 </div>
@@ -317,7 +303,7 @@ export default function OnboardingPage() {
                     onChange={(e) => setAge(Number(e.target.value))}
                     min={1}
                     max={100}
-                    className="w-full rounded-2xl bg-[var(--panel-bg)] border border-[var(--border-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#ff451a]"
+                    className="w-full wise-input px-4 py-3 text-base"
                   />
                 </div>
               </div>
@@ -328,7 +314,7 @@ export default function OnboardingPage() {
                   <select
                     value={state}
                     onChange={(e) => setState(e.target.value as IndianState)}
-                    className="w-full rounded-2xl bg-[var(--panel-bg)] border border-[var(--border-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#ff451a]"
+                    className="w-full wise-input px-4 py-3 text-base"
                   >
                     {STATES.map(s => (
                       <option key={s} value={s}>{s}</option>
@@ -344,10 +330,10 @@ export default function OnboardingPage() {
                         key={g}
                         type="button"
                         onClick={() => setGender(g)}
-                        className={`rounded-xl py-2 px-3 text-xs font-semibold capitalize border transition-all ${
+                        className={`rounded-xl py-3 px-3 text-xs font-semibold capitalize border transition-colors ${
                           gender === g
-                            ? 'bg-[#ff451a] text-white border-[#ff451a] shadow'
-                            : 'bg-[var(--card-bg)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-highlight)]'
+                            ? 'bg-[#9fe870] text-[#0e0f0c] border-[#0e0f0c]'
+                            : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
                         }`}
                       >
                         {g}
@@ -365,10 +351,10 @@ export default function OnboardingPage() {
                       key={c}
                       type="button"
                       onClick={() => setCategory(c)}
-                      className={`rounded-xl py-2 px-2 text-xs font-semibold border transition-all ${
+                      className={`rounded-xl py-2.5 px-2 text-xs font-semibold border transition-colors ${
                         category === c
-                          ? 'bg-[#22e55e] text-black font-bold border-[#22e55e] shadow'
-                          : 'bg-[var(--card-bg)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-highlight)]'
+                          ? 'bg-[#9fe870] text-[#0e0f0c] border-[#0e0f0c]'
+                          : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
                       }`}
                     >
                       {c}
@@ -376,25 +362,23 @@ export default function OnboardingPage() {
                   ))}
                 </div>
               </div>
-
             </div>
           )}
 
-          {/* STEP 2: Socio-Economic Profile */}
           {step === 2 && (
-            <div className="space-y-6 animate-in fade-in duration-200">
+            <div className="space-y-6">
               <div>
-                <h2 className="text-2xl font-bold text-[var(--text-primary)] tracking-tight flex items-center gap-2">
-                  <Briefcase className="h-6 w-6 text-[#ff451a]" />
+                <h2 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight flex items-center gap-2.5">
+                  <Briefcase className="h-6 w-6 text-[var(--accent-parrot)]" />
                   <span>Socio-Economic Background</span>
                 </h2>
-                <p className="text-xs text-[var(--text-secondary)] mt-1">
+                <p className="text-sm text-[var(--text-secondary)] mt-1">
                   Crucial for matching income ceilings, job reservations, and business loan programs.
                 </p>
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">Primary Status / Occupation</label>
+                <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-2">Primary Status / Occupation</label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {([
                     { id: 'student', label: 'Student' },
@@ -410,10 +394,10 @@ export default function OnboardingPage() {
                       key={occ.id}
                       type="button"
                       onClick={() => setOccupation(occ.id)}
-                      className={`rounded-xl p-3 text-xs font-semibold border text-left transition-all ${
+                      className={`rounded-xl p-3 text-xs font-semibold border text-left transition-colors ${
                         occupation === occ.id
-                          ? 'bg-[#ff451a] text-white border-[#ff451a] shadow-md font-bold'
-                          : 'bg-[var(--card-bg)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-highlight)]'
+                          ? 'bg-[#9fe870] text-[#0e0f0c] border-[#0e0f0c]'
+                          : 'bg-[var(--card-subtle)] text-[var(--text-secondary)] border-transparent hover:border-[var(--border-subtle)]'
                       }`}
                     >
                       {occ.label}
@@ -428,7 +412,7 @@ export default function OnboardingPage() {
                   <select
                     value={education}
                     onChange={(e) => setEducation(e.target.value as EducationLevel)}
-                    className="w-full rounded-2xl bg-[var(--panel-bg)] border border-[var(--border-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#ff451a]"
+                    className="w-full wise-input px-4 py-3 text-base"
                   >
                     <option value="none">No Formal Schooling</option>
                     <option value="primary">Primary School (Up to 5th)</option>
@@ -452,52 +436,49 @@ export default function OnboardingPage() {
                     step={20000}
                     value={annualIncome}
                     onChange={(e) => setAnnualIncome(Number(e.target.value))}
-                    className="w-full h-2 bg-[var(--card-subtle)] rounded-lg appearance-none cursor-pointer accent-[#22e55e] mt-2"
+                    className="w-full h-2 bg-[var(--card-subtle)] rounded-lg appearance-none cursor-pointer accent-[#2ead4b] mt-3"
                   />
-                  <div className="flex justify-between text-[11px] text-[var(--text-muted)] mt-1">
-                    <span>₹30K (BPL)</span>
-                    <span>₹2.5L (Scholarship Cap)</span>
-                    <span>₹8L (OBC/EWS)</span>
+                  <div className="flex justify-between text-[11px] text-[var(--text-muted)] mt-2">
+                    <span>₹30K</span>
+                    <span>₹2.5L</span>
+                    <span>₹8L</span>
                     <span>₹12L+</span>
                   </div>
                 </div>
               </div>
 
-              {/* Toggles */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                <label className="flex items-center gap-3 p-3 rounded-2xl bg-[var(--card-subtle)] border border-[var(--border-subtle)] cursor-pointer">
+                <label className="flex items-center gap-3 p-3.5 rounded-2xl bg-[var(--card-subtle)] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={isRural}
                     onChange={(e) => setIsRural(e.target.checked)}
-                    className="h-4 w-4 rounded accent-[#ff451a]"
+                    className="h-4 w-4 rounded accent-[#2ead4b]"
                   />
-                  <span className="text-xs font-medium text-[var(--text-primary)]">Residing in Rural / Gram Panchayat Area</span>
+                  <span className="text-xs font-semibold text-[var(--text-primary)]">Residing in Rural / Gram Panchayat Area</span>
                 </label>
 
-                <label className="flex items-center gap-3 p-3 rounded-2xl bg-[var(--card-subtle)] border border-[var(--border-subtle)] cursor-pointer">
+                <label className="flex items-center gap-3 p-3.5 rounded-2xl bg-[var(--card-subtle)] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={hasDisability}
                     onChange={(e) => setHasDisability(e.target.checked)}
-                    className="h-4 w-4 rounded accent-[#ff451a]"
+                    className="h-4 w-4 rounded accent-[#2ead4b]"
                   />
-                  <span className="text-xs font-medium text-[var(--text-primary)]">Differently Abled (PwD 40%+)</span>
+                  <span className="text-xs font-semibold text-[var(--text-primary)]">Differently Abled (PwD 40%+)</span>
                 </label>
               </div>
-
             </div>
           )}
 
-          {/* STEP 3: Goals & Interests */}
           {step === 3 && (
-            <div className="space-y-6 animate-in fade-in duration-200">
+            <div className="space-y-6">
               <div>
-                <h2 className="text-2xl font-bold text-[var(--text-primary)] tracking-tight flex items-center gap-2">
-                  <HeartHandshake className="h-6 w-6 text-[#22e55e]" />
+                <h2 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight flex items-center gap-2.5">
+                  <HeartHandshake className="h-6 w-6 text-[var(--accent-parrot)]" />
                   <span>Your Opportunity Priorities</span>
                 </h2>
-                <p className="text-xs text-[var(--text-secondary)] mt-1">
+                <p className="text-sm text-[var(--text-secondary)] mt-1">
                   Select which public benefits you want SuchakAI to prioritize on your dashboard.
                 </p>
               </div>
@@ -510,38 +491,36 @@ export default function OnboardingPage() {
                       key={interest}
                       type="button"
                       onClick={() => toggleInterest(interest)}
-                      className={`p-3.5 rounded-2xl border text-left text-xs font-medium transition-all flex items-center justify-between ${
+                      className={`p-4 rounded-2xl border text-left text-xs font-semibold transition-colors flex items-center justify-between ${
                         selected
-                          ? 'parrot-badge font-bold'
-                          : 'bg-[var(--card-bg)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-highlight)]'
+                          ? 'bg-[#e2f6d5] text-[#163300] border-[#2ead4b] dark:bg-[#9fe870]/15 dark:text-[#9fe870]'
+                          : 'bg-[var(--card-subtle)] border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       <span>{interest}</span>
-                      {selected && <CheckCircle2 className="h-4 w-4 text-[#22e55e] shrink-0" />}
+                      {selected && <CheckCircle2 className="h-4 w-4 text-[var(--accent-parrot)] shrink-0" />}
                     </button>
                   );
                 })}
               </div>
 
-              {/* Ready summary banner */}
-              <div className="p-4 rounded-2xl bg-[var(--card-subtle)] border border-[var(--border-subtle)] flex items-center gap-3">
-                <Sparkles className="h-5 w-5 text-[var(--accent-yellow)] shrink-0" />
+              <div className="p-4 wise-card-green flex items-center gap-3">
+                <Sparkles className="h-5 w-5 text-[var(--accent-parrot)] shrink-0" />
                 <div className="text-xs">
-                  <p className="font-semibold text-[var(--text-primary)]">Your personalized engine is ready!</p>
-                  <p className="text-[var(--text-secondary)]">Clicking finish will automatically populate your dashboard with ranked schemes and Gemini rationales.</p>
+                  <p className="font-semibold text-[var(--text-primary)]">Your personalized engine is ready</p>
+                  <p className="text-[var(--text-secondary)]">Clicking finish populates your dashboard with ranked schemes and Gemini rationales.</p>
                 </div>
               </div>
-
             </div>
           )}
 
           {/* Navigation Buttons */}
-          <div className="mt-8 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between">
+          <div className="mt-8 pt-5 border-t border-[var(--border-subtle)] flex items-center justify-between">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={() => setStep(step - 1)}
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--card-bg)] border border-[var(--border-subtle)] px-4 py-2.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                className="wise-btn-secondary inline-flex items-center gap-2 px-5 py-3 text-sm"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Back</span>
@@ -552,7 +531,7 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={() => setStep(step + 1)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#ff451a] px-5 py-2.5 text-xs font-semibold text-white hover:brightness-110 shadow-md shadow-[#ff451a]/20 transition-all"
+                className="wise-btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm"
               >
                 <span>Continue</span>
                 <ArrowRight className="h-4 w-4" />
@@ -561,7 +540,7 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={handleFinish}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ff451a] to-[#22e55e] px-7 py-3 text-xs font-bold text-white hover:brightness-110 shadow-lg shadow-[#ff451a]/20 transition-all"
+                className="wise-btn-primary inline-flex items-center gap-2 px-7 py-3 text-sm"
               >
                 <span>Activate Dashboard ({matchedPreviewCount} Matches)</span>
                 <Sparkles className="h-4 w-4" />
@@ -570,9 +549,7 @@ export default function OnboardingPage() {
           </div>
 
         </div>
-
       </div>
     </div>
   );
 }
-

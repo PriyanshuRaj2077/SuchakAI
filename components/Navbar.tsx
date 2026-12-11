@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Search, Bell, Sun, Moon, Sparkles, Menu, X } from 'lucide-react';
+import { Search, Bell, Sun, Moon, Menu, X } from 'lucide-react';
 import { UserProfile } from '@/lib/types';
 
 interface NavbarProps {
@@ -12,7 +12,7 @@ interface NavbarProps {
 
 export function Navbar({ currentProfile }: NavbarProps) {
   const pathname = usePathname();
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -21,31 +21,27 @@ export function Navbar({ currentProfile }: NavbarProps) {
 
   useEffect(() => {
     const saved = localStorage.getItem('suchakai_theme') as 'dark' | 'light' | null;
-    if (saved) {
-      setTheme(saved);
-      if (saved === 'light') {
-        document.documentElement.classList.add('light');
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
-        document.documentElement.classList.remove('light');
-      }
-    } else {
+    const initialTheme = saved === 'dark' ? 'dark' : 'light';
+    setTheme(initialTheme);
+    if (initialTheme === 'dark') {
       document.documentElement.classList.add('dark');
       document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+      document.documentElement.classList.remove('dark');
     }
   }, []);
 
   const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(nextTheme);
     localStorage.setItem('suchakai_theme', nextTheme);
-    if (nextTheme === 'light') {
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-    } else {
+    if (nextTheme === 'dark') {
       document.documentElement.classList.add('dark');
       document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+      document.documentElement.classList.remove('dark');
     }
   };
 
@@ -56,34 +52,34 @@ export function Navbar({ currentProfile }: NavbarProps) {
       title: 'PM-KISAN 17th Installment',
       desc: '₹2,000 Direct Benefit Transfer credited to linked Aadhaar bank account.',
       time: '15m ago',
-      color: '#22c55e',
+      color: '#2ead4b',
       unread: true,
-      link: '/scheme/pm-kisan'
+      link: '/scheme/pm-kisan-01'
     },
     {
       id: '2',
       title: 'PM Surya Ghar Muft Bijli Yojana',
       desc: 'New rooftop solar subsidy up to ₹78,000 launched. Check eligibility now.',
       time: '2h ago',
-      color: '#f59e0b',
+      color: '#b86700',
       unread: true,
-      link: '/scheme/pm-surya-ghar'
+      link: '/search'
     },
     {
       id: '3',
       title: 'Ayushman Bharat PM-JAY',
       desc: 'Annual cashless healthcare cover of ₹5,00,000 is active at empaneled hospitals.',
       time: '1d ago',
-      color: '#3b82f6',
+      color: '#163300',
       unread: true,
-      link: '/scheme/ayushman-bharat-pmjay'
+      link: '/scheme/ayushman-bharat-pmjay-05'
     },
     {
       id: '4',
       title: 'National Scholarship Portal 2026-27',
       desc: 'Fresh and renewal applications are now open across central ministries.',
       time: '2d ago',
-      color: '#a855f7',
+      color: '#2ead4b',
       unread: false,
       link: '/search'
     },
@@ -92,7 +88,7 @@ export function Navbar({ currentProfile }: NavbarProps) {
       title: 'Aadhaar eKYC Verification',
       desc: 'Verify that your Aadhaar is linked to your bank account for zero-interruption DBT.',
       time: '3d ago',
-      color: '#64748b',
+      color: '#868685',
       unread: false,
       link: '/onboarding'
     }
@@ -108,7 +104,6 @@ export function Navbar({ currentProfile }: NavbarProps) {
     setNotifications(prev => prev.map(n => n.id === id ? { ...n, unread: false } : n));
   };
 
-  // Close notifications on Escape or outside click
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setNotificationsOpen(false);
@@ -120,38 +115,35 @@ export function Navbar({ currentProfile }: NavbarProps) {
   const navItems = [
     { label: 'Dashboard', href: '/dashboard' },
     { label: 'Opportunities', href: '/search' },
-    { label: 'Citizen Profile & Account', href: '/onboarding' },
+    { label: 'Citizen Profile', href: '/onboarding' },
   ];
 
   return (
-    <header className="w-full pt-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-50">
-      <div className="flex h-14 items-center justify-between gap-4">
-        
-        {/* Left: Brand Logo */}
-        <div className="flex items-center gap-3">
-          <Link href="/dashboard" className="flex items-center gap-2 group">
-            <svg viewBox="0 0 24 24" className="w-6 h-6 text-[var(--accent-yellow)] fill-current shrink-0 group-hover:scale-110 transition-transform drop-shadow-[0_0_8px_rgba(250,204,21,0.35)]" stroke="none">
-              <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
-              <circle cx="12" cy="12" r="2.2" className="fill-white" />
-            </svg>
-            <span className="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">
-              Suchak<span className="text-[var(--accent-yellow-text)]">AI</span>
-            </span>
-          </Link>
-        </div>
+    <header className="sticky top-0 z-50 w-full bg-[var(--panel-bg)] border-b border-[var(--border-subtle)] transition-colors duration-200">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
 
-        {/* Center: FinPoint Floating Segmented Navigation Pill */}
-        <nav className="hidden md:flex items-center p-1 rounded-full bg-[var(--card-bg)] border border-[var(--border-subtle)] text-xs shadow-sm">
+        {/* Brand Logo */}
+        <Link href="/dashboard" className="flex items-center gap-2.5 group">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#9fe870] text-[#0e0f0c] font-black text-base transition-transform group-hover:scale-105">
+            S
+          </div>
+          <span className="text-xl font-black tracking-tight text-[var(--text-primary)]">
+            SuchakAI
+          </span>
+        </Link>
+
+        {/* Center: Clean Editorial Nav Links */}
+        <nav className="hidden md:flex items-center gap-1.5">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`px-4 py-1.5 rounded-full font-medium transition-all ${
+                className={`px-4 py-2 rounded-[24px] text-sm font-semibold transition-colors ${
                   isActive
-                    ? 'bg-[var(--accent-yellow)] text-white dark:text-zinc-950 font-bold shadow-sm'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    ? 'bg-[#e2f6d5] text-[#163300] dark:bg-[#9fe870]/15 dark:text-[#9fe870]'
+                    : 'text-[var(--text-primary)] hover:bg-[var(--card-subtle)]'
                 }`}
               >
                 {item.label}
@@ -160,66 +152,62 @@ export function Navbar({ currentProfile }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right: Actions (Theme Toggle, Search, Notifications, Profile, Mobile Menu) */}
+        {/* Right: Circular Icon Buttons + Profile + Primary CTA */}
         <div className="flex items-center gap-2 relative">
-          
-          {/* Light / Dark Mode Toggle */}
           <button
             onClick={toggleTheme}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--card-bg)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-highlight)] transition-colors"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--card-subtle)] text-[var(--text-primary)] hover:bg-[var(--border-subtle)] transition-colors"
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label="Toggle theme"
           >
             {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-amber-400" />
+              <Sun className="h-4 w-4 text-[#9fe870]" />
             ) : (
-              <Moon className="h-4 w-4 text-indigo-600" />
+              <Moon className="h-4 w-4" />
             )}
           </button>
 
           <Link
             href="/search"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--card-bg)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-highlight)] transition-colors"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--card-subtle)] text-[var(--text-primary)] hover:bg-[var(--border-subtle)] transition-colors"
             title="Search schemes"
+            aria-label="Search schemes"
           >
             <Search className="h-4 w-4" />
           </Link>
 
-          {/* Notifications Trigger Button */}
+          {/* Notifications */}
           <div className="relative">
             <button
               onClick={() => setNotificationsOpen(prev => !prev)}
-              className={`flex h-9 w-9 items-center justify-center rounded-full bg-[var(--card-bg)] border transition-colors relative ${
+              className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors relative ${
                 notificationsOpen
-                  ? 'border-[var(--accent-yellow)] text-[var(--text-primary)] ring-2 ring-[var(--accent-yellow)]/20'
-                  : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-highlight)]'
+                  ? 'bg-[#0e0f0c] text-white dark:bg-[#9fe870] dark:text-[#0e0f0c]'
+                  : 'bg-[var(--card-subtle)] text-[var(--text-primary)] hover:bg-[var(--border-subtle)]'
               }`}
               title="Notifications"
               aria-label="Toggle notifications"
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-[var(--accent-yellow)] text-white dark:text-zinc-950 text-[10px] font-extrabold flex items-center justify-center animate-pulse">
+                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#9fe870] text-[#0e0f0c] text-[10px] font-bold flex items-center justify-center border border-[var(--panel-bg)]">
                   {unreadCount}
                 </span>
               )}
             </button>
 
-            {/* Notifications Dropdown Panel */}
             {notificationsOpen && (
               <>
-                {/* Backdrop to dismiss when clicking outside */}
-                <div 
-                  className="fixed inset-0 z-40" 
-                  onClick={() => setNotificationsOpen(false)} 
+                <div
+                  className="fixed inset-0 z-40"
+                  onClick={() => setNotificationsOpen(false)}
                 />
-                
-                <div className="absolute right-0 mt-3 w-80 sm:w-96 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-3 duration-200">
-                  {/* Header */}
-                  <div className="p-3.5 px-4 border-b border-[var(--border-subtle)] flex items-center justify-between bg-[var(--card-subtle)]/40">
+                <div className="absolute right-0 mt-3 w-80 sm:w-96 rounded-[24px] bg-[var(--card-bg)] border border-[var(--border-subtle)] shadow-xl z-50 overflow-hidden">
+                  <div className="p-4 border-b border-[var(--border-subtle)] flex items-center justify-between bg-[var(--card-subtle)]">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-xs text-[var(--text-primary)]">Notifications</span>
+                      <span className="font-semibold text-sm text-[var(--text-primary)]">Notifications</span>
                       {unreadCount > 0 && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--accent-yellow)]/20 text-[var(--accent-yellow-text)] border border-[var(--accent-yellow)]/30">
+                        <span className="wise-badge-positive px-2.5 py-0.5 text-xs font-semibold">
                           {unreadCount} new
                         </span>
                       )}
@@ -227,63 +215,52 @@ export function Navbar({ currentProfile }: NavbarProps) {
                     {unreadCount > 0 && (
                       <button
                         onClick={markAllAsRead}
-                        className="text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-yellow-text)] transition-colors"
+                        className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                       >
                         Mark all as read
                       </button>
                     )}
                   </div>
 
-                  {/* Notification List */}
                   <div className="max-h-80 overflow-y-auto divide-y divide-[var(--border-subtle)]">
-                    {notifications.length === 0 ? (
-                      <div className="p-6 text-center text-xs text-[var(--text-muted)]">
-                        No notifications at this moment.
-                      </div>
-                    ) : (
-                      notifications.map(n => (
-                        <Link
-                          key={n.id}
-                          href={n.link}
-                          onClick={() => {
-                            markAsRead(n.id);
-                            setNotificationsOpen(false);
-                          }}
-                          className={`p-3.5 px-4 flex items-start gap-3 hover:bg-[var(--card-subtle)] transition-colors block ${
-                            n.unread ? 'bg-[var(--accent-yellow)]/5' : ''
-                          }`}
-                        >
-                          <span
-                            className="w-2.5 h-2.5 rounded-full mt-1 shrink-0"
-                            style={{ backgroundColor: n.color }}
-                          />
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between gap-1 mb-0.5">
-                              <p className={`text-xs truncate ${n.unread ? 'font-bold text-[var(--text-primary)]' : 'font-medium text-[var(--text-secondary)]'}`}>
-                                {n.title}
-                              </p>
-                              <span className="text-[10px] text-[var(--text-muted)] shrink-0">{n.time}</span>
-                            </div>
-                            <p className="text-[11px] text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
-                              {n.desc}
+                    {notifications.map(n => (
+                      <Link
+                        key={n.id}
+                        href={n.link}
+                        onClick={() => {
+                          markAsRead(n.id);
+                          setNotificationsOpen(false);
+                        }}
+                        className={`p-4 flex items-start gap-3 hover:bg-[var(--card-hover)] transition-colors block ${
+                          n.unread ? 'bg-[#e2f6d5]/35 dark:bg-[#9fe870]/5' : ''
+                        }`}
+                      >
+                        <span
+                          className="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0"
+                          style={{ backgroundColor: n.color }}
+                        />
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-1 mb-0.5">
+                            <p className={`text-xs truncate ${n.unread ? 'font-semibold text-[var(--text-primary)]' : 'font-medium text-[var(--text-secondary)]'}`}>
+                              {n.title}
                             </p>
+                            <span className="text-[11px] text-[var(--text-muted)] shrink-0">{n.time}</span>
                           </div>
-                          {n.unread && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-yellow)] shrink-0 self-center" />
-                          )}
-                        </Link>
-                      ))
-                    )}
+                          <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
+                            {n.desc}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
                   </div>
 
-                  {/* Footer */}
-                  <div className="p-2.5 border-t border-[var(--border-subtle)] bg-[var(--card-subtle)]/40 text-center">
+                  <div className="p-3 border-t border-[var(--border-subtle)] bg-[var(--card-subtle)] text-center">
                     <Link
                       href="/search"
                       onClick={() => setNotificationsOpen(false)}
-                      className="text-xs font-semibold text-[var(--accent-yellow-text)] hover:underline inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-[var(--text-primary)] hover:underline"
                     >
-                      Browse All 100+ Opportunities →
+                      Browse All Opportunities →
                     </Link>
                   </div>
                 </div>
@@ -293,33 +270,28 @@ export function Navbar({ currentProfile }: NavbarProps) {
 
           <Link
             href="/onboarding"
-            className="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--border-highlight)] transition-all text-xs shadow-sm"
+            className="hidden sm:inline-flex items-center gap-2 wise-btn-primary px-4 py-2 text-sm"
           >
-            <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-[11px] font-extrabold text-zinc-950 uppercase shadow">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#0e0f0c] text-[#9fe870] text-[11px] font-bold uppercase">
               {currentProfile?.name ? currentProfile.name.charAt(0) : 'C'}
-            </div>
-            <span className="hidden sm:inline font-semibold text-[var(--text-primary)]">
-              {currentProfile?.name ? currentProfile.name.split(' ')[0] : 'Profile & Account'}
             </span>
+            <span>{currentProfile?.name ? currentProfile.name.split(' ')[0] : 'Profile'}</span>
           </Link>
 
-          {/* Mobile Menu Hamburger Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden flex h-9 w-9 items-center justify-center rounded-full bg-[var(--card-bg)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-highlight)] transition-colors"
+            className="md:hidden flex h-10 w-10 items-center justify-center rounded-full bg-[var(--card-subtle)] text-[var(--text-primary)]"
             title="Toggle Menu"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
-
       </div>
 
-      {/* Mobile Navigation Dropdown Menu */}
       {mobileMenuOpen && (
-        <nav className="md:hidden mt-3 p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] shadow-xl animate-in fade-in slide-in-from-top-2 duration-150">
-          <div className="flex flex-col gap-1">
+        <nav className="md:hidden px-4 pb-4 pt-2 border-t border-[var(--border-subtle)] bg-[var(--panel-bg)]">
+          <div className="flex flex-col gap-1.5">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
               return (
@@ -327,14 +299,14 @@ export function Navbar({ currentProfile }: NavbarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-between ${
+                  className={`px-4 py-3 rounded-[16px] text-sm font-semibold transition-colors flex items-center justify-between ${
                     isActive
-                      ? 'bg-[var(--accent-yellow)] text-white dark:text-zinc-950 font-bold shadow-sm'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--card-subtle)]'
+                      ? 'bg-[#e2f6d5] text-[#163300] dark:bg-[#9fe870]/15 dark:text-[#9fe870]'
+                      : 'text-[var(--text-primary)] hover:bg-[var(--card-subtle)]'
                   }`}
                 >
                   <span>{item.label}</span>
-                  {isActive && <span className="text-[10px] uppercase font-bold tracking-wider opacity-75">Active</span>}
+                  {isActive && <span className="text-xs font-semibold">Active</span>}
                 </Link>
               );
             })}

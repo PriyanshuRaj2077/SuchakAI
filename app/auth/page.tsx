@@ -21,7 +21,6 @@ function AuthPageInner() {
   const router = useRouter();
 
   const handleGuestLogin = () => {
-    // Set guest session cookie so middleware grants access to /dashboard
     document.cookie = 'suchakai_guest_session=true; path=/; max-age=604800; SameSite=Lax';
     if (!localStorage.getItem('soochai_profile')) {
       const demoProfile = {
@@ -74,60 +73,55 @@ function AuthPageInner() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)] flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)] flex flex-col transition-colors duration-200">
       <Navbar />
 
       <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md fin-canvas p-8 shadow-xl">
+        <div className="w-full max-w-md wise-card p-8">
 
-          {/* Header */}
           <div className="text-center mb-8">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-yellow-badge-bg)] border border-[var(--accent-yellow-badge-border)] text-[var(--accent-yellow)] mb-3">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#e2f6d5] text-[#054d28] mb-4">
               <Sparkles className="h-6 w-6" />
             </div>
-            <h1 className="text-2xl font-extrabold text-[var(--text-primary)] tracking-tight">
+            <h1 className="text-3xl font-black text-[var(--text-primary)] tracking-tight">
               Welcome to SuchakAI
             </h1>
-            <p className="text-xs text-[var(--text-secondary)] mt-1">
+            <p className="text-sm text-[var(--text-secondary)] mt-2">
               Sign in to access your personalized scheme dashboard and saved benefits
             </p>
           </div>
 
-          {/* Error message */}
           {errorMsg && (
-            <div className="mb-5 rounded-2xl bg-red-500/10 p-3.5 border border-red-500/30 flex items-start gap-2 text-xs text-red-600 dark:text-red-300">
-              <AlertCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
+            <div className="mb-5 rounded-2xl bg-[var(--negative-surface)] p-4 border border-[var(--negative-border)] flex items-start gap-2 text-xs text-[var(--negative-text)]">
+              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
           )}
 
-          {/* Trust badges */}
-          <div className="mb-6 rounded-2xl bg-[var(--card-subtle)] border border-[var(--border-subtle)] p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <ShieldCheck className="h-4 w-4 text-green-500 shrink-0" />
+          <div className="mb-6 wise-card-green p-4">
+            <div className="flex items-center gap-2 mb-1.5">
+              <ShieldCheck className="h-4 w-4 text-[var(--accent-parrot)] shrink-0" />
               <span className="text-xs font-semibold text-[var(--text-primary)]">Secure Sign-In</span>
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
               We use Google OAuth — your password is never shared with SuchakAI. Your data is
               protected and we only access your name and email.
             </p>
           </div>
 
-          {/* Google Sign-In Button */}
           <button
             onClick={handleGoogleSignIn}
             disabled={loading}
             id="google-signin-btn"
-            className="w-full flex items-center justify-center gap-3 rounded-full border border-[var(--border-subtle)] bg-white dark:bg-zinc-900 py-3 px-4 text-sm font-semibold text-zinc-800 dark:text-zinc-100 hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all duration-150 shadow disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full wise-btn-tertiary flex items-center justify-center gap-3 py-3 px-5 text-sm disabled:opacity-50"
           >
             {loading ? (
               <>
-                <Loader2 className="h-5 w-5 animate-spin text-zinc-400" />
+                <Loader2 className="h-5 w-5 animate-spin text-[var(--text-muted)]" />
                 <span>Redirecting to Google...</span>
               </>
             ) : (
               <>
-                {/* Google SVG Logo */}
                 <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -151,20 +145,18 @@ function AuthPageInner() {
             )}
           </button>
 
-          {/* Divider */}
           <div className="my-5 flex items-center gap-3">
             <div className="flex-1 h-px bg-[var(--border-subtle)]" />
-            <span className="text-[11px] text-[var(--text-muted)]">or</span>
+            <span className="text-xs text-[var(--text-muted)]">or</span>
             <div className="flex-1 h-px bg-[var(--border-subtle)]" />
           </div>
 
-          {/* Instant Guest / Demo Mode Button */}
           <button
             onClick={handleGuestLogin}
             type="button"
-            className="w-full flex items-center justify-center gap-2 rounded-full border border-[var(--accent-yellow)]/30 bg-[var(--accent-yellow)]/10 hover:bg-[var(--accent-yellow)]/20 py-2.5 px-4 text-xs font-bold text-[var(--accent-yellow-text)] transition-all"
+            className="w-full wise-btn-primary flex items-center justify-center gap-2 py-3 px-5 text-sm"
           >
-            <span>⚡ Instant Demo Access (Explore Dashboard as Guest)</span>
+            <span>Instant Demo Access (Explore as Guest)</span>
           </button>
 
           <div className="mt-4 text-center">
@@ -173,15 +165,15 @@ function AuthPageInner() {
               onClick={() => {
                 document.cookie = 'suchakai_guest_session=true; path=/; max-age=604800; SameSite=Lax';
               }}
-              className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-secondary)] underline transition-colors"
+              className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline transition-colors"
             >
               Set up a Custom Profile (No login required)
             </Link>
           </div>
 
-          {/* Developer / Deploy note */}
-          <div className="mt-5 p-2.5 rounded-xl bg-[var(--card-subtle)] border border-[var(--border-subtle)] text-[10px] text-[var(--text-muted)] text-center leading-relaxed">
-            💡 <strong>Deploy Note:</strong> If Google sign-in redirects to localhost on your live site, add <code className="text-[var(--accent-yellow)]">https://suchakai.vercel.app/**</code> to your Supabase <em>Allowed Redirect URLs</em>.
+          <div className="mt-5 p-3 rounded-xl bg-[var(--card-subtle)] text-[11px] text-[var(--text-muted)] text-center leading-relaxed">
+            <strong>Deploy Note:</strong> If Google sign-in redirects to localhost on your live site, add{' '}
+            <code className="text-[var(--text-primary)] font-semibold">https://suchakai.vercel.app/**</code> to your Supabase <em>Allowed Redirect URLs</em>.
           </div>
         </div>
       </main>

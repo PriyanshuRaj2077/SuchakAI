@@ -1,169 +1,250 @@
 @import "tailwindcss";
 
 :root {
-  /* Default Dark Mode (FinPoint dark luxury) */
-  --background: #0d0e11;
-  --panel-bg: #121418;
-  --card-bg: #181a20;
-  --card-hover: #1f222a;
-  --card-subtle: #20232a;
-  --border-subtle: #262933;
-  --border-highlight: #3a3f4e;
-  
-  --accent-orange: #ff451a;
-  --accent-orange-glow: rgba(255, 69, 26, 0.28);
-  /* Vivid Parrot Green (Electric vibrant parrot green) */
-  --accent-parrot: #22e55e;
-  --accent-parrot-text: #22e55e;
-  --accent-parrot-badge-bg: rgba(34, 229, 94, 0.15);
-  --accent-parrot-badge-border: rgba(34, 229, 94, 0.3);
-  --accent-parrot-glow: rgba(34, 229, 94, 0.25);
-  
-  /* Vibrant Golden Yellow (Clean borderless text & accents) */
-  --accent-yellow: #facc15;
-  --accent-yellow-text: #fde047;
-  --accent-yellow-badge-bg: rgba(250, 204, 21, 0.15);
-  --accent-yellow-badge-border: rgba(250, 204, 21, 0.35);
-  --accent-yellow-glow: rgba(250, 204, 21, 0.25);
+  /* Wise-inspired Scandinavian Editorial Light Mode (Default per DESIGN.md) */
+  --wise-primary: #9fe870;
+  --wise-on-primary: #0e0f0c;
+  --wise-primary-active: #cdffad;
+  --wise-primary-neutral: #c5edab;
+  --wise-primary-pale: #e2f6d5;
 
-  --accent-blue: #3b82f6;
+  --wise-ink: #0e0f0c;
+  --wise-ink-deep: #163300;
+  --wise-body: #454745;
+  --wise-mute: #868685;
+  --wise-canvas: #ffffff;
+  --wise-canvas-soft: #e8ebe6;
 
-  --text-primary: #ffffff;
-  --text-secondary: #9da3af;
-  --text-muted: #64748b;
+  --wise-positive: #2ead4b;
+  --wise-positive-deep: #054d28;
+  --wise-warning: #ffd11a;
+  --wise-warning-deep: #b86700;
+  --wise-warning-content: #4a3b1c;
+  --wise-negative: #d03238;
+  --wise-negative-deep: #a72027;
+  --wise-negative-darkest: #a7000d;
+  --wise-negative-bg: #320707;
+  --wise-accent-orange: #ffc091;
+  --wise-accent-cyan: #38c8ff;
 
-  --input-bg: #15171d;
-  --input-border: #262933;
+  /* Semantic tokens wired across components */
+  --background: var(--wise-canvas-soft);
+  --panel-bg: var(--wise-canvas);
+  --card-bg: var(--wise-canvas);
+  --card-hover: #f7f9f6;
+  --card-subtle: var(--wise-canvas-soft);
+  --border-subtle: #d2d7cf;
+  --border-highlight: var(--wise-ink);
 
-  /* Eye-friendly balanced Caution Note tokens (Dark Mode) */
-  --caution-icon: #fb7185;
-  --caution-label: #fda4af;
-  --caution-text: #f1f5f9;
-  --caution-border: rgba(251, 113, 133, 0.25);
+  --accent-primary: var(--wise-primary);
+  --accent-primary-active: var(--wise-primary-active);
+  --accent-on-primary: var(--wise-on-primary);
+  --accent-parrot: var(--wise-positive);
+  --accent-parrot-text: var(--wise-positive-deep);
+  --accent-parrot-badge-bg: var(--wise-primary-pale);
+  --accent-parrot-badge-border: var(--wise-primary-neutral);
+
+  --accent-yellow: var(--wise-ink-deep);
+  --accent-yellow-text: var(--wise-ink-deep);
+  --accent-yellow-badge-bg: var(--wise-primary-pale);
+  --accent-yellow-badge-border: var(--wise-primary-neutral);
+
+  --text-primary: var(--wise-ink);
+  --text-secondary: var(--wise-body);
+  --text-muted: var(--wise-mute);
+
+  --input-bg: var(--wise-canvas);
+  --input-border: var(--wise-ink);
+
+  --caution-icon: var(--wise-warning-deep);
+  --caution-label: var(--wise-warning-deep);
+  --caution-text: var(--wise-warning-content);
+  --caution-border: #f3d76d;
+  --caution-bg: #fff9db;
+
+  --negative-surface: #fdf2f2;
+  --negative-border: #f5c2c4;
+  --negative-text: var(--wise-negative-deep);
 }
 
-/* Light Mode (Clean, sleek Apple/FinPoint high-contrast light theme) */
-html.light {
-  --background: #eef2f6;
-  --panel-bg: #ffffff;
-  --card-bg: #ffffff;
-  --card-hover: #f8fafc;
-  --card-subtle: #f1f4f8;
-  --border-subtle: #d0d7e2;
-  --border-highlight: #94a3b8;
+/* Optional Dark Polarity Mode (Ink canvas + Wise Green accents) */
+html.dark {
+  --background: #0e0f0c;
+  --panel-bg: #161813;
+  --card-bg: #1c1e18;
+  --card-hover: #24271f;
+  --card-subtle: #252820;
+  --border-subtle: #2f3329;
+  --border-highlight: #9fe870;
 
-  --accent-orange: #ea3810;
-  --accent-orange-glow: rgba(234, 56, 16, 0.18);
-  /* Parrot green for light mode with rich high-contrast readability */
-  --accent-parrot: #15803d;
-  --accent-parrot-text: #14532d;
-  --accent-parrot-badge-bg: #dcfce7;
-  --accent-parrot-badge-border: #86efac;
-  --accent-parrot-glow: rgba(21, 128, 61, 0.2);
+  --accent-primary: #9fe870;
+  --accent-primary-active: #cdffad;
+  --accent-on-primary: #0e0f0c;
+  --accent-parrot: #9fe870;
+  --accent-parrot-text: #9fe870;
+  --accent-parrot-badge-bg: rgba(159, 232, 112, 0.14);
+  --accent-parrot-badge-border: rgba(159, 232, 112, 0.35);
 
-  /* Vibrant Golden Yellow for light mode with rich contrast readability */
-  --accent-yellow: #b45309;
-  --accent-yellow-text: #78350f;
-  --accent-yellow-badge-bg: #fef3c7;
-  --accent-yellow-badge-border: #fcd34d;
-  --accent-yellow-glow: rgba(180, 83, 9, 0.2);
+  --accent-yellow: #9fe870;
+  --accent-yellow-text: #9fe870;
+  --accent-yellow-badge-bg: rgba(159, 232, 112, 0.14);
+  --accent-yellow-badge-border: rgba(159, 232, 112, 0.35);
 
-  --accent-blue: #1d4ed8;
+  --text-primary: #ffffff;
+  --text-secondary: #cfd4cb;
+  --text-muted: #8b9087;
 
-  --text-primary: #070b12;
-  --text-secondary: #242e3d;
-  --text-muted: #4b5869;
+  --input-bg: #161813;
+  --input-border: #3a3f33;
 
-  --input-bg: #ffffff;
-  --input-border: #cbd5e1;
+  --caution-icon: #ffd11a;
+  --caution-label: #ffd11a;
+  --caution-text: #f3efe0;
+  --caution-border: rgba(255, 209, 26, 0.35);
+  --caution-bg: rgba(74, 59, 28, 0.45);
 
-  /* Eye-friendly balanced Caution Note tokens (Light Mode) */
-  --caution-icon: #e11d48;
-  --caution-label: #be123c;
-  --caution-text: #0f172a;
-  --caution-border: rgba(225, 29, 72, 0.2);
+  --negative-surface: #320707;
+  --negative-border: rgba(208, 50, 56, 0.45);
+  --negative-text: #fda4a8;
 }
 
 body {
   background-color: var(--background);
   color: var(--text-primary);
   min-height: 100vh;
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "calt";
   overflow-x: hidden;
-  letter-spacing: -0.01em;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* FinPoint ultra-smooth canvas styling */
+/* Wise Display Typography (Weight 900 geometric headline voice) */
+.wise-display {
+  font-family: var(--font-inter), var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 0.94;
+}
+
+/* Wise Surface Containers (24px canonical radius, contrast-driven elevation) */
+.wise-canvas,
 .fin-canvas {
   background: var(--panel-bg);
-  border: 1px solid var(--border-subtle);
-  border-radius: 2rem; /* 32px curvature */
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  border-radius: 24px;
 }
 
+.wise-card,
 .fin-card {
   background: var(--card-bg);
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.75rem; /* 28px ultra-smooth curvature like Image 1 */
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 24px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
 }
 
+.wise-card:hover,
 .fin-card:hover {
-  border-color: var(--border-highlight);
   background: var(--card-hover);
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.08);
 }
 
+.wise-card-sage {
+  background: var(--card-subtle);
+  border-radius: 24px;
+}
+
+.wise-card-green {
+  background: var(--wise-primary-pale);
+  color: var(--wise-ink);
+  border-radius: 24px;
+}
+
+html.dark .wise-card-green {
+  background: rgba(159, 232, 112, 0.14);
+  color: #ffffff;
+}
+
+.wise-card-dark,
 .fin-card-orange {
-  background: linear-gradient(135deg, #ff451a 0%, #ea3810 100%);
-  border-radius: 1.75rem;
-  box-shadow: 0 16px 40px -10px var(--accent-orange-glow);
-  color: #ffffff !important;
+  background: var(--wise-ink);
+  color: #ffffff;
+  border-radius: 24px;
 }
 
-.fin-pill {
-  border-radius: 9999px;
-  background: var(--card-bg);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  transition: all 0.15s ease;
+html.dark .wise-card-dark,
+html.dark .fin-card-orange {
+  background: #141710;
+  border: 1px solid #2f3329;
 }
 
-.fin-pill:hover {
-  background: var(--card-hover);
+/* Canonical Wise Pill Buttons (24px pill-rectangle, ~48px touch target) */
+.wise-btn-primary {
+  background-color: var(--wise-primary);
+  color: var(--wise-on-primary);
+  font-weight: 600;
+  border-radius: 24px;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.wise-btn-primary:hover:not(:disabled) {
+  background-color: var(--wise-primary-active);
+}
+
+.wise-btn-secondary {
+  background-color: var(--card-subtle);
   color: var(--text-primary);
+  font-weight: 600;
+  border-radius: 24px;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 
-/* Backward-compatible glass-panel adapting automatically to light/dark */
-.glass-panel {
-  background: var(--panel-bg);
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.5rem;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+.wise-btn-secondary:hover:not(:disabled) {
+  background-color: var(--border-subtle);
 }
 
-.glass-panel-glow {
-  background: var(--panel-bg);
-  border: 1px solid var(--border-subtle);
-  border-radius: 2rem;
-  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.08);
+.wise-btn-tertiary {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-highlight);
+  font-weight: 600;
+  border-radius: 24px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-/* High-contrast Parrot Green Badge */
-.parrot-badge {
+.wise-btn-tertiary:hover:not(:disabled) {
+  background-color: var(--card-subtle);
+}
+
+.wise-input {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wise-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--wise-primary);
+}
+
+.parrot-badge,
+.wise-badge-positive {
   background-color: var(--accent-parrot-badge-bg);
   color: var(--accent-parrot-text);
   border: 1px solid var(--accent-parrot-badge-border);
+  border-radius: 9999px;
 }
 
-/* High-contrast Radiant Yellow Badge */
 .yellow-badge {
   background-color: var(--accent-yellow-badge-bg);
   color: var(--accent-yellow-text);
   border: 1px solid var(--accent-yellow-badge-border);
+  border-radius: 9999px;
+}
+
+.wise-badge-negative {
+  background-color: var(--wise-negative-bg);
+  color: #ffffff;
+  border-radius: 9999px;
 }
 
 /* Custom minimal scrollbar */
@@ -171,13 +252,16 @@ body {
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--background);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--border-subtle);
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--border-highlight);
 }

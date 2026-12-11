@@ -5,11 +5,10 @@ import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { SEED_SCHEMES } from '@/lib/data/seed-schemes';
 import { SchemeCategory, UserProfile } from '@/lib/types';
-import { 
-  Search, 
-  Building2, 
-  Clock, 
-  IndianRupee, 
+import {
+  Search,
+  Clock,
+  IndianRupee,
   ChevronRight,
   ArrowUpRight
 } from 'lucide-react';
@@ -25,7 +24,7 @@ export default function SearchPage() {
     if (stored) {
       try {
         setProfile(JSON.parse(stored));
-      } catch {}
+      } catch { }
     }
   }, []);
 
@@ -37,7 +36,7 @@ export default function SearchPage() {
     return SEED_SCHEMES.filter(scheme => {
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
-        const match = 
+        const match =
           scheme.name.toLowerCase().includes(q) ||
           scheme.description.toLowerCase().includes(q) ||
           scheme.ministry.toLowerCase().includes(q) ||
@@ -53,23 +52,23 @@ export default function SearchPage() {
   }, [searchQuery, selectedLevel, selectedCategory]);
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)] flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)] flex flex-col transition-colors duration-200">
       <Navbar currentProfile={profile} />
 
-      <main className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex-1">
-        
-        <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <main className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 py-8 sm:py-12 flex-1">
+
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
-              Government Scheme Directory
+            <h1 className="wise-display text-4xl sm:text-5xl text-[var(--text-primary)] uppercase">
+              SCHEME DIRECTORY
             </h1>
-            <p className="text-sm text-[var(--text-secondary)] mt-1">
+            <p className="text-base text-[var(--text-secondary)] mt-3">
               Explore active public welfare programs across Indian ministries and state departments.
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] shadow-xs">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#22e55e] animate-pulse" />
-            <span className="text-xs font-bold text-[var(--text-primary)]">
+          <div className="wise-badge-positive inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2">
+            <span className="w-2 h-2 rounded-full bg-[#2ead4b]" />
+            <span className="text-xs font-semibold">
               {filtered.length} of {SEED_SCHEMES.length} Schemes Available
             </span>
           </div>
@@ -78,20 +77,20 @@ export default function SearchPage() {
         {/* Search & Filter Bar */}
         <div className="mb-8 flex flex-col md:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-muted)]" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-muted)]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by scheme name, ministry, or keywords (e.g. loan, farmer, housing)..."
-              className="w-full rounded-2xl bg-[var(--panel-bg)] border border-[var(--border-subtle)] pl-10 pr-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#ff451a] shadow-sm"
+              className="w-full wise-input pl-11 pr-4 py-3 text-base"
             />
           </div>
 
           <select
             value={selectedLevel}
             onChange={(e) => setSelectedLevel(e.target.value)}
-            className="rounded-2xl bg-[var(--panel-bg)] border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[#ff451a] shadow-sm"
+            className="wise-input px-4 py-3 text-sm font-semibold"
           >
             <option value="all">All Government Tiers</option>
             <option value="central">Central Sector</option>
@@ -102,7 +101,7 @@ export default function SearchPage() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="rounded-2xl bg-[var(--panel-bg)] border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[#ff451a] shadow-sm"
+            className="wise-input px-4 py-3 text-sm font-semibold"
           >
             <option value="all">All Categories</option>
             {categories.map(c => (
@@ -111,64 +110,61 @@ export default function SearchPage() {
           </select>
         </div>
 
-        {/* Schemes List */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* Schemes Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map(scheme => (
             <div
               key={scheme.id}
-              className="fin-card rounded-[28px] p-5 sm:p-6 flex flex-col justify-between group hover:shadow-[0_14px_34px_-6px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 relative"
+              className="wise-card p-6 flex flex-col justify-between group"
             >
               <div>
-                {/* Top Row: Category Pill & Image 1 Circular Action Arrow */}
-                <div className="flex items-center justify-between gap-2 mb-3.5">
+                <div className="flex items-center justify-between gap-2 mb-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-[var(--card-subtle)] px-3 py-1 text-[11px] font-semibold text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                    <span className="rounded-full bg-[var(--card-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)]">
                       {scheme.level === 'central' ? 'Central' : scheme.state}
                     </span>
-                    <span className="text-[var(--accent-yellow-text)] text-[11px] font-bold">
+                    <span className="text-xs font-semibold text-[var(--text-secondary)]">
                       {scheme.categoryTag}
                     </span>
                   </div>
 
                   <Link
                     href={`/scheme/${scheme.id}`}
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--card-subtle)] hover:bg-[var(--card-hover)] border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-highlight)] transition-all shrink-0 shadow-xs"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--card-subtle)] hover:bg-[var(--border-subtle)] text-[var(--text-primary)] transition-colors shrink-0"
                     title="View Details"
                   >
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </div>
 
-                {/* Title & Ministry */}
                 <div className="mb-3">
                   <Link href={`/scheme/${scheme.id}`} className="block group/title">
-                    <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] group-hover/title:text-[var(--accent-yellow)] transition-colors leading-snug">
+                    <h3 className="text-lg font-semibold text-[var(--text-primary)] group-hover/title:underline leading-snug">
                       {scheme.name}
                     </h3>
                   </Link>
-                  <p className="text-xs text-[var(--text-muted)] font-medium mt-0.5 line-clamp-1">
+                  <p className="text-xs text-[var(--text-muted)] mt-1 line-clamp-1">
                     {scheme.ministry}
                   </p>
                 </div>
 
-                <p className="text-xs text-[var(--text-secondary)] mb-3.5 line-clamp-2 leading-relaxed">
+                <p className="text-sm text-[var(--text-secondary)] mb-4 line-clamp-2 leading-relaxed">
                   {scheme.description}
                 </p>
 
-                {/* Financial Benefit Hero Capsule (Image 1 Style) */}
-                <div className="mb-4 rounded-[20px] bg-[var(--card-subtle)] p-3 border border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs">
+                <div className="mb-5 rounded-2xl bg-[var(--card-subtle)] p-3.5 flex items-center justify-between gap-2 text-xs">
                   <div>
-                    <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider block">
+                    <span className="text-[11px] font-semibold text-[var(--text-muted)] block">
                       Benefit
                     </span>
-                    <div className="font-extrabold text-[var(--text-primary)] flex items-center gap-1 mt-0.5 text-xs sm:text-sm">
-                      <IndianRupee className="h-3.5 w-3.5 text-[var(--accent-yellow)] shrink-0" />
+                    <div className="font-semibold text-[var(--text-primary)] flex items-center gap-1 mt-0.5 text-sm">
+                      <IndianRupee className="h-3.5 w-3.5 text-[var(--accent-parrot)] shrink-0" />
                       <span>{scheme.benefitAmount || scheme.benefits[0]}</span>
                     </div>
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--card-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-parrot-text)] border border-[var(--border-subtle)]">
+                    <span className="wise-badge-positive inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-semibold">
                       <Clock className="h-3 w-3" />
                       <span>{scheme.deadline || 'Ongoing'}</span>
                     </span>
@@ -176,11 +172,10 @@ export default function SearchPage() {
                 </div>
               </div>
 
-              {/* Footer Actions */}
-              <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
+              <div className="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
                 <Link
                   href={`/scheme/${scheme.id}`}
-                  className="inline-flex items-center gap-1 rounded-full bg-[var(--card-subtle)] hover:bg-[var(--card-hover)] border border-[var(--border-subtle)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all shadow-xs"
+                  className="wise-btn-secondary inline-flex items-center gap-1 px-4 py-2 text-xs"
                 >
                   <span>View Details</span>
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -190,7 +185,7 @@ export default function SearchPage() {
                   href={scheme.officialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full bg-[var(--text-primary)] px-4 py-1.5 text-xs font-bold text-[var(--background)] hover:opacity-90 transition-all shadow-xs"
+                  className="wise-btn-primary inline-flex items-center gap-1 px-4 py-2 text-xs"
                 >
                   <span>Apply</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -204,4 +199,3 @@ export default function SearchPage() {
     </div>
   );
 }
-
