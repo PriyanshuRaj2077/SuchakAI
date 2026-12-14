@@ -266,7 +266,7 @@ Potential enhancements (if Gemini API is enabled):
 
 **Commit Hash:** `eeabedd`
 
-**Branch:** Abhilash
+**Branch:** main
 
 **Message:**
 ```
