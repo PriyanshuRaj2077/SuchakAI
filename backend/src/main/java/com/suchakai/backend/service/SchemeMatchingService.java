@@ -16,6 +16,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
@@ -66,6 +67,19 @@ public class SchemeMatchingService {
         synchronized (cacheLock) {
             this.cachedSchemes = null;
         }
+    }
+
+    /**
+     * Looks up a scheme by id or slug in the in-memory cache only if it is currently warm and fresh.
+     */
+    public Optional<SchemeDto> findInWarmCache(String idOrSlug) {
+        CachedSchemes current = this.cachedSchemes;
+        if (current == null || Duration.between(current.loadedAt(), Instant.now()).compareTo(CACHE_TTL) >= 0) {
+            return Optional.empty();
+        }
+        return current.schemes().stream()
+                .filter(s -> Objects.equals(idOrSlug, s.getId()) || Objects.equals(idOrSlug, s.getSlug()))
+                .findFirst();
     }
 
     public List<SchemeMatchResultDto> rankSchemesForProfile(List<SchemeDto> schemes, UserProfileDto profile) {

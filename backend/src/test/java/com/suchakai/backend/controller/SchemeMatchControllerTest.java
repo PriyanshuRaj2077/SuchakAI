@@ -80,7 +80,12 @@ class SchemeMatchControllerTest {
                 .andExpect(jsonPath("$.matchedCount").value(1))
                 .andExpect(jsonPath("$.results[0].matchScore").value(92))
                 .andExpect(jsonPath("$.results[0].isEligible").value(true))
-                .andExpect(jsonPath("$.results[0].scheme.id").value("pm-kisan-01"));
+                .andExpect(jsonPath("$.results[0].scheme.id").value("pm-kisan-01"))
+                .andExpect(jsonPath("$.results[0].scheme.slug").value("pm-kisan-samman-nidhi"))
+                .andExpect(jsonPath("$.results[0].scheme.ministry").value("Ministry of Agriculture"))
+                .andExpect(jsonPath("$.results[0].scheme.eligibility.rawText").value("Landholding farmers"))
+                .andExpect(jsonPath("$.results[0].scheme.benefits[0]").value("₹6,000/yr"))
+                .andExpect(jsonPath("$.results[0].scheme.officialUrl").value("https://pmkisan.gov.in/"));
     }
 
     @Test
