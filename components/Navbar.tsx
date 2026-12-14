@@ -62,7 +62,7 @@ export function Navbar({ currentProfile }: NavbarProps) {
       time: '2h ago',
       color: '#16a34a',
       unread: true,
-      link: '/search'
+      link: '/scheme/pm-surya-ghar-muft-bijli-yojana'
     },
     {
       id: '3',

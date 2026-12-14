@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Navbar } from '@/components/Navbar';
+import { API_BASE_URL } from '@/lib/api';
 import {
   IndianState,
   Category,
@@ -12,8 +13,6 @@ import {
   Gender,
   UserProfile
 } from '@/lib/types';
-import { POPULAR_INTERESTS, SEED_SCHEMES } from '@/lib/data/seed-schemes';
-import { rankSchemesForProfile } from '@/lib/matching';
 import {
   Target,
   Compass,
@@ -25,6 +24,18 @@ import {
   HeartHandshake
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+
+const POPULAR_INTERESTS = [
+  'Higher Education Scholarships',
+  'Agriculture & Crop Subsidies',
+  'Small Business / Startup Loans',
+  'Skill Training & Employment',
+  'Health Insurance & Medical Care',
+  'Housing & Construction Grants',
+  'Women Empowerment & Child Welfare',
+  'Disabled Welfare Schemes',
+  'Senior Citizen Pension & Care'
+];
 
 const STATES: IndianState[] = [
   'All India',
@@ -77,6 +88,7 @@ export default function OnboardingPage() {
   const [hasDisability, setHasDisability] = useState(false);
   const [interests, setInterests] = useState<string[]>([]);
 
+  const [matchedPreviewCount, setMatchedPreviewCount] = useState<number | null>(null);
   const [googleUser, setGoogleUser] = useState<{ email: string; avatar: string; name: string } | null>(null);
 
   useEffect(() => {
@@ -131,21 +143,44 @@ export default function OnboardingPage() {
     loadExisting();
   }, []);
 
-  const matchedPreviewCount = useMemo(() => {
-    const draftProfile: UserProfile = {
-      name,
-      age,
-      gender,
-      state,
-      category,
-      occupation,
-      education,
-      annualIncome,
-      isRural,
-      hasDisability,
-      interests
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const draftProfile: UserProfile = {
+          name,
+          age,
+          gender,
+          state,
+          category,
+          occupation,
+          education,
+          annualIncome,
+          isRural,
+          hasDisability,
+          interests
+        };
+        const res = await fetch(`${API_BASE_URL}/api/schemes/match`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(draftProfile),
+          signal: controller.signal,
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.matchedCount === 'number') {
+            setMatchedPreviewCount(data.matchedCount);
+          }
+        }
+      } catch {
+        // Ignore aborted or offline preview requests
+      }
+    }, 300);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
     };
-    return rankSchemesForProfile(SEED_SCHEMES, draftProfile).filter(r => r.isEligible).length;
   }, [name, age, gender, state, category, occupation, education, annualIncome, isRural, hasDisability, interests]);
 
   const toggleInterest = (item: string) => {
@@ -254,7 +289,11 @@ export default function OnboardingPage() {
             <span>Step {step} of 3</span>
             <span className="burple-badge inline-flex items-center gap-1.5 px-3 py-1">
               <Target className="h-3.5 w-3.5" />
-              <span>{matchedPreviewCount} schemes currently matched</span>
+              <span>
+                {matchedPreviewCount !== null
+                  ? `${matchedPreviewCount} schemes currently matched`
+                  : 'Live backend matching ready'}
+              </span>
             </span>
           </div>
           <div className="h-2.5 w-full rounded-full bg-[var(--card-bg)] border border-[var(--border-subtle)] overflow-hidden">
@@ -538,7 +577,11 @@ export default function OnboardingPage() {
                 onClick={handleFinish}
                 className="wise-btn-primary inline-flex items-center gap-2 px-7 py-3 text-sm"
               >
-                <span>Activate Dashboard ({matchedPreviewCount} Matches)</span>
+                <span>
+                  {matchedPreviewCount !== null
+                    ? `Activate Dashboard (${matchedPreviewCount} Matches)`
+                    : 'Activate Dashboard'}
+                </span>
                 <ArrowRight className="h-4 w-4" />
               </button>
             )}

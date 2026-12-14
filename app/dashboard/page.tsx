@@ -4,9 +4,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { SchemeCard } from '@/components/SchemeCard';
-import { UserProfile } from '@/lib/types';
-import { SEED_SCHEMES } from '@/lib/data/seed-schemes';
-import { rankSchemesForProfile } from '@/lib/matching';
+import { SchemeMatchResult, UserProfile } from '@/lib/types';
+import { API_BASE_URL } from '@/lib/api';
 import { createClient } from '@/lib/supabase/client';
 import {
   Target,
@@ -18,6 +17,9 @@ import {
   ShieldCheck,
   ChevronRight,
   ExternalLink,
+  Loader2,
+  AlertCircle,
+  RefreshCw,
 } from 'lucide-react';
 
 const DEFAULT_CITIZEN_PROFILE: UserProfile = {
@@ -36,6 +38,12 @@ const DEFAULT_CITIZEN_PROFILE: UserProfile = {
 
 export default function DashboardPage() {
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_CITIZEN_PROFILE);
+  const [profileLoaded, setProfileLoaded] = useState(false);
+  const [rankedResults, setRankedResults] = useState<SchemeMatchResult[]>([]);
+  const [totalAnalyzed, setTotalAnalyzed] = useState(0);
+  const [loadingSchemes, setLoadingSchemes] = useState(true);
+  const [matchError, setMatchError] = useState<string | null>(null);
+  const [reloadTick, setReloadTick] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<'all' | 'central' | 'state'>('all');
   const [savedSchemeIds, setSavedSchemeIds] = useState<string[]>([]);
@@ -68,6 +76,7 @@ export default function DashboardPage() {
             };
             setProfile(mapped);
             localStorage.setItem('soochai_profile', JSON.stringify(mapped));
+            setProfileLoaded(true);
             return;
           }
         }
@@ -75,14 +84,68 @@ export default function DashboardPage() {
         // Supabase unavailable — fall through to localStorage
       }
       const stored = localStorage.getItem('soochai_profile');
-      if (stored) { try { setProfile(JSON.parse(stored)); } catch {} }
+      if (stored) {
+        try {
+          setProfile(JSON.parse(stored));
+        } catch {}
+      }
+      setProfileLoaded(true);
     };
     loadProfile();
     Promise.resolve().then(() => {
       const saved = localStorage.getItem('soochai_saved');
-      if (saved) { try { setSavedSchemeIds(JSON.parse(saved)); } catch {} }
+      if (saved) {
+        try {
+          setSavedSchemeIds(JSON.parse(saved));
+        } catch {}
+      }
     });
   }, []);
+
+  useEffect(() => {
+    if (!profileLoaded) return;
+    let active = true;
+    const controller = new AbortController();
+
+    async function runMatch() {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/schemes/match`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(profile),
+          signal: controller.signal,
+        });
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          throw new Error(errBody.error || `Server returned ${res.status}`);
+        }
+        const data = await res.json();
+        if (!active) return;
+        const results: SchemeMatchResult[] = Array.isArray(data.results) ? data.results : [];
+        setRankedResults(results);
+        setTotalAnalyzed(typeof data.totalAnalyzed === 'number' ? data.totalAnalyzed : results.length);
+        setMatchError(null);
+      } catch (err) {
+        if (!active || controller.signal.aborted) return;
+        setMatchError(err instanceof Error ? err.message : 'Unable to load matched schemes from backend.');
+        setRankedResults([]);
+      } finally {
+        if (active) setLoadingSchemes(false);
+      }
+    }
+
+    runMatch();
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [profile, profileLoaded, reloadTick]);
+
+  const handleRetryMatch = () => {
+    setLoadingSchemes(true);
+    setMatchError(null);
+    setReloadTick((t) => t + 1);
+  };
 
   const handleToggleBookmark = (schemeId: string) => {
     const updated = savedSchemeIds.includes(schemeId)
@@ -91,10 +154,6 @@ export default function DashboardPage() {
     setSavedSchemeIds(updated);
     localStorage.setItem('soochai_saved', JSON.stringify(updated));
   };
-
-  const rankedResults = useMemo(() => {
-    return rankSchemesForProfile(SEED_SCHEMES, profile);
-  }, [profile]);
 
   const eligibleSchemes = useMemo(() => {
     return rankedResults.filter(r => r.isEligible);
@@ -133,7 +192,11 @@ export default function DashboardPage() {
             <div className="max-w-2xl">
               <div className="burple-badge inline-flex items-center gap-2 px-3.5 py-1 text-xs font-semibold mb-4">
                 <span className="w-2 h-2 rounded-full bg-[#5865f2]" />
-                <span>Match Index {topScheme?.matchScore || 92}% · Live Deterministic Radar</span>
+                <span>
+                  {loadingSchemes
+                    ? 'Calculating Match Index...'
+                    : `Match Index ${topScheme?.matchScore ?? 0}% · Live Deterministic Radar`}
+                </span>
               </div>
               <h1 className="wise-display text-4xl sm:text-5xl lg:text-[60px] text-[var(--text-primary)] uppercase">
                 EVERY SCHEME YOU QUALIFY FOR.
@@ -162,6 +225,26 @@ export default function DashboardPage() {
             </div>
           </div>
 
+          {matchError && (
+            <div className="rounded-[24px] p-5 bg-[var(--negative-surface)] border border-[var(--negative-border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-start gap-3 text-sm text-[var(--negative-text)]">
+                <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold">Could not reach the matching backend</p>
+                  <p className="text-xs opacity-90 mt-0.5">{matchError}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleRetryMatch}
+                className="wise-btn-secondary px-4 py-2 text-xs inline-flex items-center gap-1.5 shrink-0"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                <span>Retry</span>
+              </button>
+            </div>
+          )}
+
           {/* Bento Split */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
@@ -173,7 +256,7 @@ export default function DashboardPage() {
                 </span>
                 <div className="flex items-baseline gap-3 mt-2">
                   <span className="text-4xl font-black tracking-tight text-[var(--text-primary)]">
-                    {eligibleSchemes.length} Schemes
+                    {loadingSchemes ? '...' : `${eligibleSchemes.length} Schemes`}
                   </span>
                   <span className="wise-badge-positive inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold">
                     <TrendingUp className="h-3 w-3" />
@@ -181,7 +264,7 @@ export default function DashboardPage() {
                   </span>
                 </div>
                 <p className="text-xs text-[var(--text-secondary)] mt-2">
-                  Ranked out of {SEED_SCHEMES.length} central and state welfare programs.
+                  Ranked out of {totalAnalyzed} central and state welfare programs.
                 </p>
               </div>
 
@@ -192,7 +275,7 @@ export default function DashboardPage() {
                     <span>Education</span>
                   </div>
                   <div className="text-xl font-semibold text-[var(--text-primary)]">
-                    {eduCount} Available
+                    {loadingSchemes ? '...' : `${eduCount} Available`}
                   </div>
                 </div>
 
@@ -202,7 +285,7 @@ export default function DashboardPage() {
                     <span>Business / Loans</span>
                   </div>
                   <div className="text-xl font-semibold text-[var(--text-primary)]">
-                    {msmeCount} Available
+                    {loadingSchemes ? '...' : `${msmeCount} Available`}
                   </div>
                 </div>
 
@@ -212,7 +295,7 @@ export default function DashboardPage() {
                     <span>Agriculture</span>
                   </div>
                   <div className="text-xl font-semibold text-[var(--text-primary)]">
-                    {agriCount} Available
+                    {loadingSchemes ? '...' : `${agriCount} Available`}
                   </div>
                 </div>
 
@@ -222,14 +305,19 @@ export default function DashboardPage() {
                     <span>Social Welfare</span>
                   </div>
                   <div className="text-xl font-semibold text-[var(--text-primary)]">
-                    {socialCount} Available
+                    {loadingSchemes ? '...' : `${socialCount} Available`}
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Right 7 Cols: Midnight Burple Feature Card */}
-            {topScheme && (
+            {loadingSchemes ? (
+              <div className="lg:col-span-7 wise-card-dark p-6 sm:p-8 flex flex-col items-center justify-center min-h-[300px] gap-3">
+                <Loader2 className="h-8 w-8 animate-spin text-[#9aa3ff]" />
+                <p className="text-sm text-[#e0e4ff]">Ranking schemes against your profile...</p>
+              </div>
+            ) : topScheme ? (
               <div className="lg:col-span-7 wise-card-dark p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-4">
@@ -288,6 +376,16 @@ export default function DashboardPage() {
                   </div>
                 </div>
               </div>
+            ) : (
+              <div className="lg:col-span-7 wise-card-dark p-6 sm:p-8 flex flex-col items-center justify-center min-h-[300px] text-center gap-3">
+                <p className="text-lg font-bold text-white">No schemes loaded yet</p>
+                <p className="text-sm text-[#e0e4ff] max-w-md">
+                  Connect the Spring Boot backend or explore the directory to view available schemes.
+                </p>
+                <Link href="/search" className="wise-btn-primary px-5 py-2.5 text-sm mt-2">
+                  Open Scheme Directory
+                </Link>
+              </div>
             )}
           </div>
         </section>
@@ -333,7 +431,7 @@ export default function DashboardPage() {
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-base font-semibold text-[var(--text-primary)]">Scheme Category Weight</h3>
-                <span className="text-xs text-[var(--text-muted)] font-semibold">{SEED_SCHEMES.length} Programs</span>
+                <span className="text-xs text-[var(--text-muted)] font-semibold">{totalAnalyzed} Programs</span>
               </div>
 
               <div className="grid grid-cols-4 gap-3 items-end h-36 pt-4 pb-2 border-b border-[var(--border-subtle)]">
@@ -376,12 +474,12 @@ export default function DashboardPage() {
 
             <div className="my-auto py-3 text-center">
               <div className="text-4xl font-black text-[var(--text-primary)] tracking-tight">
-                {eligibleSchemes.length} <span className="text-[var(--text-secondary)] text-xl font-semibold">/ {SEED_SCHEMES.length}</span>
+                {eligibleSchemes.length} <span className="text-[var(--text-secondary)] text-xl font-semibold">/ {totalAnalyzed}</span>
               </div>
               <div className="w-full h-2 rounded-full bg-white/70 dark:bg-black/30 mt-3 overflow-hidden">
                 <div
                   className="h-full rounded-full bg-[#5865f2]"
-                  style={{ width: `${Math.min(100, Math.round((eligibleSchemes.length / (SEED_SCHEMES.length || 1)) * 100))}%` }}
+                  style={{ width: `${Math.min(100, Math.round((eligibleSchemes.length / (totalAnalyzed || 1)) * 100))}%` }}
                 />
               </div>
               <p className="text-xs text-[var(--text-secondary)] mt-2.5">Verified directly from gazette notices</p>
@@ -453,7 +551,7 @@ export default function DashboardPage() {
                     onClick={() => setActiveTab(tab.id as 'all' | 'central' | 'state')}
                     className={`px-4 py-2 rounded-[24px] text-xs font-semibold transition-colors ${
                       activeTab === tab.id
-                        ? 'bg-[#5865f2] text-white'
+                        ? 'bg-[#4f5be8] text-white'
                         : 'bg-[var(--card-bg)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
@@ -464,17 +562,32 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {(showAll ? filteredSchemes : filteredSchemes.slice(0, 12)).map(result => (
-              <SchemeCard
-                key={result.scheme.id}
-                result={result}
-                userProfile={profile}
-                onBookmarkToggle={handleToggleBookmark}
-                isBookmarked={savedSchemeIds.includes(result.scheme.id)}
-              />
-            ))}
-          </div>
+          {loadingSchemes ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {[0, 1, 2, 3].map((idx) => (
+                <div key={idx} className="wise-card p-6 h-64 animate-pulse flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <div className="h-5 w-1/3 rounded-full bg-[var(--card-subtle)]" />
+                    <div className="h-6 w-3/4 rounded-lg bg-[var(--card-subtle)]" />
+                    <div className="h-16 w-full rounded-2xl bg-[var(--card-subtle)]" />
+                  </div>
+                  <div className="h-9 w-full rounded-full bg-[var(--card-subtle)]" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {(showAll ? filteredSchemes : filteredSchemes.slice(0, 12)).map(result => (
+                <SchemeCard
+                  key={result.scheme.id}
+                  result={result}
+                  userProfile={profile}
+                  onBookmarkToggle={handleToggleBookmark}
+                  isBookmarked={savedSchemeIds.includes(result.scheme.id)}
+                />
+              ))}
+            </div>
+          )}
 
           {filteredSchemes.length > 12 && (
             <div className="pt-4 text-center">
